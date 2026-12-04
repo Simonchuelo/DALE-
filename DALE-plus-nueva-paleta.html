@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DALE+ - Tu barrio. Más oportunidades.</title>
+<style>
+  /* ============ VARIABLES ============ */
+  :root {
+    --oscuro: #1C1C1A;
+    --lima: #DFFF00;
+    --papel: #F2F2F0;
+    --blanco: #FFFFFF;
+    --gris-sec: #A9A9A3;
+    --gris-osc: #6F6F6A;
+    --sombra: 0 4px 20px rgba(28, 28, 26, 0.08);
+  }
+
+  /* ============ MODO OSCURO ============ */
+  body.dark-mode {
+    --oscuro: #FFFFFF;
+    --lima: #DFFF00;
+    --papel: #121212;
+    --blanco: #1E1E1E;
+    --gris-sec: #888888;
+    --gris-osc: #BBBBBB;
+    --sombra: 0 4px 20px rgba(0,0,0,0.6);
+  }
+
+  /* ============ CORRECCIONES CONTRASTE MODO OSCURO ============ */
+  body.dark-mode .nav-btn {
+    background: var(--lima);
+    color: #1C1C1A;
+  }
+  body.dark-mode .nav-btn.active {
+    background: #1C1C1A;
+    color: #FFFFFF;
+  }
+  body.dark-mode .hero h1 { color: #1C1C1A; }
+  body.dark-mode .hero p.eslogan { color: #1C1C1A; }
+  body.dark-mode .hero p.sub { color: #121212; }
+  body.dark-mode .btn-plan.paid,
+  body.dark-mode .btn-plan.premium {
+    color: #1C1C1A;
+  }
+  body.dark-mode .btn-publicar-perfil {
+    color: #1C1C1A;
+  }
+
+  /* Texto oscuro sobre fondos lima en modo oscuro (antes quedaba blanco sobre lima) */
+  body.dark-mode .cta,
+  body.dark-mode .cta h3,
+  body.dark-mode .cta p,
+  body.dark-mode .btn-registro-inline,
+  body.dark-mode .btn-plan,
+  body.dark-mode .mock-btn-lima,
+  body.dark-mode .mock-avatar,
+  body.dark-mode .mock-usuario,
+  body.dark-mode .chip-mini.activo,
+  body.dark-mode .app-demo-section .chip.active,
+  body.dark-mode .app-demo-section .promo-img .badge-desc,
+  body.dark-mode .app-demo-section .mapa-btn.activo,
+  body.dark-mode .app-demo-section .filtros-mapa button.activo,
+  body.dark-mode .app-demo-section .btn-publicar,
+  body.dark-mode .app-demo-section .btn-guardar-comercio,
+  body.dark-mode .comercio-oferta .etiqueta {
+    color: #1C1C1A;
+  }
+
+  /* El overlay de "Comercios adheridos" es siempre oscuro: su texto debe ser blanco */
+  body.dark-mode .comercio-oferta { color: #FFFFFF; }
+
+  /* El logo "D" del demo queda sobre el header claro del modo oscuro */
+  body.dark-mode .app-demo-section .logo-d { -webkit-text-fill-color: #1C1C1A; }
+
+  /* La caja de información del mapa es blanca en ambos modos: texto oscuro */
+  body.dark-mode .app-demo-section .mapa-info { color: #4A4A45; }
+  body.dark-mode .app-demo-section .mapa-contador { color: #1C1C1A; }
+
+  /* Controles de formulario: texto legible sobre el fondo oscuro */
+  body.dark-mode input,
+  body.dark-mode textarea,
+  body.dark-mode select { color: #FFFFFF; }
+  body.dark-mode input::placeholder,
+  body.dark-mode textarea::placeholder { color: #A9A9A3; }
+
+  /* Botones de zoom/capas del mapa (no heredan el color del texto) */
+  body.dark-mode .app-demo-section .mapa-btn { color: #FFFFFF; }
+
+  /* ============ UTILIDADES ============ */
+  .eyebrow { font-size: 11px; font-weight: 500; color: var(--gris-sec); text-transform: uppercase; letter-spacing: 0.5px; }
+  .eyebrow-ligera { font-size: 11px; font-weight: 500; color: var(--gris-sec); text-transform: uppercase; }
+  .campo-titulo { font-size: 11px; font-weight: 500; color: var(--gris-sec); }
+  .etiqueta-campo { font-size: 12px; font-weight: 500; color: var(--gris-sec); }
+  .campo { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--papel); background: var(--papel); font-size: 14px; outline: none; resize: none; }
+  .campo:focus, .mock-input:focus { border-color: var(--lima); }
+  .mt-4 { margin-top: 4px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-10 { margin-bottom: 10px; }
+  .centro-texto { text-align: center; }
+  .mock-btn { flex: 1; padding: 12px; border: 1px solid var(--papel); background: var(--blanco); border-radius: 12px; font-weight: 500; font-size: 13px; color: var(--oscuro); cursor: pointer; }
+  .mock-btn.ancho { width: 100%; margin-top: 8px; }
+  .mock-btn-lima { width: 100%; padding: 14px; background: var(--lima); color: var(--oscuro); border: none; border-radius: 14px; font-weight: 500; font-size: 16px; cursor: pointer; }
+  .mock-btn-lima.compacto { padding: 12px; border-radius: 12px; font-size: 14px; }
+  .mock-avatar { width: 64px; height: 64px; background: var(--lima); color: var(--oscuro); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 500; margin: 0 auto 12px; }
+  .mock-back { background: none; border: none; color: var(--blanco); font-size: 20px; cursor: pointer; }
+  .mock-divider { height: 1px; background: var(--papel); margin: 16px 0; }
+  .mock-field { background: var(--papel); border: 1px solid var(--papel); border-radius: 10px; height: 36px; display: flex; align-items: center; padding: 0 10px; font-size: 13px; color: var(--gris-sec); margin-bottom: 8px; }
+  .mock-field.oscuro { color: var(--oscuro); }
+  .mock-input { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--papel); background: var(--papel); font-size: 13px; margin-bottom: 8px; width: 100%; outline: none; }
+  .mock-buscar { background: var(--papel); border: 1px solid var(--papel); border-radius: 14px; height: 40px; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: var(--gris-sec); }
+  .mock-usuario { width: 26px; height: 26px; background: var(--lima); border-radius: 50%; border: 3px solid var(--blanco); box-shadow: 0 2px 8px rgba(28,28,26,0.4); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--oscuro); font-weight: 900; }
+  .mock-pin { position: absolute; width: 30px; height: 30px; background: var(--lima); color: var(--oscuro); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; font-size: 16px; border: 2px solid #fff; }
+  .mock-pin.verde { background: #2e7d32; color: #fff; }
+  .mock-pin.naranja { background: #ef6c00; color: #fff; }
+  .mock-mapa-btn { position: absolute; bottom: 8px; right: 8px; width: 44px; height: 44px; background: var(--lima); color: var(--oscuro); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 8px rgba(28,28,26,0.2); z-index: 2; }
+  .mock-mapa {
+    flex: 1;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--papel);
+    border-radius: 16px;
+    background:
+      linear-gradient(90deg, transparent 0 22%, #FFFFFF 22% 25%, transparent 25% 50%, #FFFDF2 50% 54%, transparent 54% 78%, #FFFFFF 78% 81%, transparent 81%),
+      linear-gradient(180deg, transparent 0 20%, #FFFFFF 20% 23%, transparent 23% 47%, #FFFDF2 47% 51%, transparent 51% 72%, #FFFFFF 72% 75%, transparent 75%),
+      linear-gradient(180deg, #F7F8F4, #ECEEE7);
+  }
+  .mock-mapa::before {
+    content: "";
+    position: absolute;
+    bottom: -4%; left: -10%;
+    width: 120%; height: 18px;
+    background: rgba(120,170,200,.4);
+    transform: rotate(-6deg);
+    border-radius: 40px;
+  }
+  .mock-mapa::after {
+    content: "";
+    position: absolute;
+    top: 6%; right: 6%;
+    width: 34%; height: 24%;
+    background: rgba(76,145,79,.22);
+    border-radius: 42% 58% 55% 45%;
+  }
+  .mock-mapa .mock-pin, .mock-mapa .mock-usuario, .mock-mapa .mock-mapa-btn { z-index: 2; }
+  .mock-mapa .mock-usuario { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .mock-calle-nombre {
+    position: absolute;
+    font-size: 8px;
+    font-weight: 500;
+    color: var(--gris-sec);
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    z-index: 1;
+  }
+  .mock-calle-nombre.h { top: 47.5%; left: 6%; }
+  .mock-calle-nombre.v { top: 26%; left: 79%; transform: rotate(90deg); transform-origin: left top; }
+  .mock-sub { font-size: 13px; color: var(--gris-sec); margin-bottom: 16px; }
+  .mock-sub.corto { margin-bottom: 4px; }
+  .mock-rubro { font-size: 13px; color: var(--gris-osc); font-weight: 500; margin-bottom: 18px; }
+  .mock-vacio { text-align: center; padding: 16px 0; color: var(--gris-sec); font-size: 13px; }
+  .mock-vacio-icono { font-size: 28px; margin-bottom: 6px; }
+  .nota-centro { text-align: center; margin-top: 20px; font-size: 14px; color: var(--gris-sec); }
+  .nota-pie { text-align: center; font-size: 12px; color: var(--gris-sec); margin-top: 10px; }
+  .link-lima { color: var(--lima); text-decoration: underline; font-weight: 500; }
+  .btn-registro-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lima);
+    color: var(--oscuro);
+    border: none;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    box-shadow: 0 3px 10px rgba(28,28,26,.12);
+  }
+  .btn-registro-inline:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(28,28,26,.2);
+    filter: brightness(1.03);
+  }
+  .btn-registro-inline:active { transform: translateY(0) scale(.98); }
+  .btn-registro-inline:focus-visible { outline: 3px solid var(--oscuro); outline-offset: 3px; }
+  .seccion-titulo.primero { margin-top: 0; }
+  .lead.corto { margin-bottom: 24px; }
+  .acceso-bloqueado { padding: 24px 16px; text-align: center; color: var(--gris-sec); }
+  .acceso-icono { font-size: 40px; margin-bottom: 12px; }
+  .acceso-titulo { font-weight: 500; margin-bottom: 8px; }
+  .acceso-texto { font-size: 13px; margin-bottom: 16px; }
+  .nota-corta { margin-top: 14px; font-size: 12px; color: var(--gris-sec); }
+  .btn-outline.mt-8 { margin-top: 8px; }
+  .bloque-horarios { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--papel); }
+  .subtitulo { font-weight: 500; font-size: 14px; margin-bottom: 8px; color: var(--oscuro); }
+  .subtitulo.grande { font-size: 15px; margin-bottom: 10px; }
+  .dato-secundario { font-size: 13px; color: var(--gris-sec); font-weight: 500; }
+  .dato-secundario.tenue { font-weight: 400; margin-top: 2px; }
+  .titulo-bloque { font-size: 22px; font-weight: 500; color: var(--oscuro); margin-bottom: 24px; }
+  .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
+  .contacto-grid .tarjeta { display: flex; flex-direction: column; }
+  .contacto-grid .redes { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--papel); }
+  .contacto-grid .form-group { display: flex; flex-direction: column; }
+  .contacto-grid .form-group label { display: block; margin-bottom: 5px; }
+  .contacto-grid .dato-contacto a { color: inherit; text-decoration: none; }
+  .contacto-grid .dato-contacto a:hover { color: var(--gris-osc); text-decoration: underline; }
+  .btn-enviar { width: 100%; }
+  .titulo-tarjeta { font-size: 18px; font-weight: 500; color: var(--oscuro); margin-bottom: 16px; }
+  .texto-suave { font-size: 14px; color: var(--gris-sec); margin-bottom: 20px; }
+  .form-contacto { display: flex; flex-direction: column; gap: 12px; }
+  .form-contacto .form-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .form-contacto .form-group label {
+    flex: 0 0 150px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gris-sec);
+  }
+  .form-contacto .form-group input,
+  .form-contacto .form-group textarea {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+  }
+  .lista-simple { list-style: none; padding: 0; }
+  .dato-contacto { margin-bottom: 12px; font-size: 14px; color: var(--oscuro); display: flex; align-items: center; gap: 10px; }
+  .icono-lima { color: var(--lima); font-weight: 900; }
+  .redes { margin-top: 20px; display: flex; gap: 12px; }
+  .red-social { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--oscuro); color: var(--blanco); border-radius: 10px; font-size: 18px; text-decoration: none; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--papel);
+    color: var(--oscuro);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ============ SITE HEADER ============ */
+  .site-header {
+    background: var(--oscuro);
+    color: var(--blanco);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.3);
+  }
+  .site-header .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .site-header .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .site-header .logo-img {
+    width: 44px;
+    height: auto;
+    display: block;
+  }
+  .nav-btn {
+    background: var(--lima);
+    color: var(--oscuro);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .nav-btn:hover { filter: brightness(0.95); }
+  .nav-btn.active {
+    background: var(--oscuro);
+    color: var(--blanco);
+  }
+
+  /* ============ SECTIONS ============ */
+  .section { display: none; padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ============ PRESENTACIÓN ============ */
+  .hero {
+    background: var(--oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 70px 20px;
+    border-radius: 0 0 40px 40px;
+    box-shadow: var(--sombra);
+    margin-bottom: 50px;
+  }
+  .hero .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .hero .logo-img { width: 156px; height: auto; display: block; }
+  .hero h1 { font-size: 34px; font-weight: 500; margin: 0 0 12px; }
+  .hero p.eslogan { font-size: 20px; color: var(--lima); font-weight: 500; margin-bottom: 24px; }
+  .hero p.sub { font-size: 17px; color: var(--blanco); max-width: 650px; margin: 0 auto; }
+
+  .seccion-titulo {
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--oscuro);
+    margin: 40px 0 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .seccion-titulo .num {
+    background: var(--oscuro);
+    color: var(--blanco);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .lead { font-size: 17px; color: var(--gris-sec); margin-bottom: 28px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
+  }
+  .tarjeta h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; color: var(--oscuro); }
+  .flujos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .flujos-grid::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--gris-sec) 0 4px, transparent 4px 8px);
+    opacity: .35;
+    z-index: 0;
+  }
+  .flujos-grid > * { position: relative; z-index: 1; }
+  .flujos-titulo { grid-column: span 2; font-size: 18px; font-weight: 500; color: var(--oscuro); margin-bottom: 0; }
+  @media (min-width: 769px) {
+    .flujos-grid .c1 { grid-area: 2 / 1; }
+    .flujos-grid .c2 { grid-area: 2 / 2; }
+    .flujos-grid .c3 { grid-area: 3 / 1; }
+    .flujos-grid .c4 { grid-area: 3 / 2; }
+    .flujos-grid .v1 { grid-area: 2 / 3; }
+    .flujos-grid .v2 { grid-area: 2 / 4; }
+    .flujos-grid .v3 { grid-area: 3 / 3; }
+    .flujos-grid .v4 { grid-area: 3 / 4; }
+  }
+  .paso-titulo { font-size: 13px; font-weight: 500; color: var(--gris-osc); margin-bottom: 6px; }
+  .paso-desc { font-size: 13px; color: var(--gris-sec); }
+  .paso-card { padding: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .paso-card:hover { transform: scale(1.03); box-shadow: var(--sombra); }
+  .tarjeta ul { list-style: none; padding: 0; }
+  .tarjeta ul li {
+    margin-bottom: 16px;
+    font-size: 15px;
+    color: var(--oscuro);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .tarjeta ul li .check {
+    color: var(--lima);
+    font-weight: 600;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tarjeta ul li .texto { flex: 1; }
+  .tarjeta ul li .titulo {
+    font-weight: 500;
+    color: var(--oscuro);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .tarjeta ul li .desc {
+    color: var(--gris-sec);
+    font-size: 14px;
+    line-height: 1.4;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ============ CAPTURAS / MOCKUPS ============ */
+  .capturas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+  .captura {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    display: flex; flex-direction: column;
+  }
+  .captura .cabecera {
+    background: var(--oscuro);
+    color: var(--blanco);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 500; font-size: 14px;
+  }
+  .captura .logo-mini { display: flex; align-items: center; gap: 6px; }
+  .captura .logo-mini img { width: 26px; height: auto; display: block; }
+  .captura .cuerpo { padding: 16px; min-height: 320px; display: flex; flex-direction: column; gap: 12px; }
+  .captura .etiqueta { font-size: 11px; font-weight: 500; color: var(--gris-sec); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; }
+
+  .chip-mini {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--papel);
+    background: var(--blanco);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gris-sec);
+  }
+  .chip-mini.activo { background: var(--lima); color: var(--oscuro); border-color: var(--lima); }
+
+  .tarjeta-mini {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex; gap: 10px;
+  }
+  .tarjeta-mini .icono { font-size: 24px; }
+  .tarjeta-mini .info { flex: 1; }
+  .tarjeta-mini .nombre { font-weight: 500; font-size: 13px; color: var(--oscuro); }
+  .tarjeta-mini .rub { font-size: 10px; color: var(--gris-sec); text-transform: uppercase; margin-bottom: 4px; }
+  .tarjeta-mini .oferta { font-weight: 500; font-size: 13px; color: var(--gris-osc); }
+  .tarjeta-mini .pie { font-size: 10px; color: var(--gris-sec); display: flex; gap: 6px; align-items: center; margin-top: auto; }
+
+  /* ============ PLANES ============ */
+  .intro {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .intro h2 { font-size: 26px; font-weight: 500; color: var(--oscuro); margin-bottom: 12px; }
+  .intro p { color: var(--gris-sec); font-size: 16px; }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+  .plan-card {
+    background: var(--blanco);
+    border: 2px solid var(--papel);
+    border-radius: 24px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .plan-card:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+
+  .plan-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--oscuro);
+  }
+
+  .plan-card h3 { font-size: 22px; font-weight: 500; color: var(--oscuro); margin-bottom: 10px; }
+  .price { font-size: 36px; font-weight: 500; color: var(--oscuro); margin-bottom: 6px; }
+  .price span { font-size: 16px; font-weight: 400; color: var(--gris-sec); margin-left: 4px; }
+  .plan-desc { font-size: 14px; color: var(--gris-sec); margin-bottom: 24px; line-height: 1.5; }
+
+  .plan-features { list-style: none; padding: 0; margin-bottom: 28px; flex: 1; }
+  .plan-features li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--oscuro);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .plan-features li .check {
+    color: var(--lima);
+    font-weight: 600;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .plan-features li .not {
+    color: var(--gris-sec);
+    font-weight: 400;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    text-decoration: line-through;
+  }
+
+  .btn-plan {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    background: var(--lima);
+    color: var(--oscuro);
+    transition: filter 0.2s;
+  }
+  .btn-plan:hover { filter: brightness(0.95); }
+
+  /* ============ COMPARATIVA ============ */
+  .comparativa {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 50px;
+    overflow-x: auto;
+  }
+  .comparativa h2 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: var(--oscuro);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    text-align: left;
+    padding: 12px 8px;
+    color: var(--gris-sec);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--papel);
+  }
+  td { padding: 12px 8px; border-bottom: 1px solid var(--papel); color: var(--oscuro); }
+  td:first-child { font-weight: 500; color: var(--oscuro); width: 220px; }
+  .check-yes { color: var(--oscuro); font-weight: 600; }
+  .check-no { color: var(--gris-osc); }
+
+  /* ============ ESTRATEGIA DE VENTA ============ */
+  .venta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .venta-card {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 20px;
+    padding: 28px 24px;
+  }
+  .venta-card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--oscuro);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .venta-card .icono {
+    width: 28px; height: 28px;
+    background: var(--lima);
+    color: var(--blanco);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .venta-card p { font-size: 14px; color: var(--gris-sec); margin-bottom: 16px; line-height: 1.5; }
+  .venta-card .paso {
+    font-size: 13px;
+    color: var(--oscuro);
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+    font-weight: 400;
+  }
+  .venta-card .paso::before {
+    content: "›";
+    position: absolute;
+    left: 4px;
+    color: var(--lima);
+    font-weight: 600;
+  }
+
+  /* ============ CTA FINAL ============ */
+  .cta {
+    background: var(--lima);
+    color: var(--oscuro);
+    border-radius: 24px;
+    padding: 44px 32px;
+    text-align: center;
+  }
+  .cta h3 { font-size: 26px; font-weight: 500; margin-bottom: 10px; color: var(--oscuro); }
+  .cta p { font-size: 16px; color: var(--gris-sec); margin-bottom: 28px; }
+  .btn-cta {
+    background: var(--blanco);
+    color: var(--oscuro);
+    padding: 16px 40px;
+    border-radius: 14px;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 12px rgba(28, 28, 26, 0.15);
+  }
+  .btn-cta:hover { filter: brightness(0.95); }
+
+  .footer-note { text-align: center; color: var(--gris-sec); font-size: 13px; margin-top: 30px; }
+
+  /* ============ COMERCIOS ADHERIDOS ============ */
+  .comercios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+  .comercio-item {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .comercio-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: var(--papel);
+    display: block;
+    transition: transform .25s ease;
+  }
+  .comercio-item:hover img { transform: scale(1.04); }
+  .comercio-oferta {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 160px;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(28,28,26,.92), rgba(28,28,26,.78));
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 6px;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform .25s ease, opacity .25s ease;
+    z-index: 2;
+  }
+  .comercio-item { cursor: pointer; }
+  .comercio-item:focus { outline: none; }
+  .comercio-item:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+  .comercio-item:hover .comercio-oferta,
+  .comercio-item:focus .comercio-oferta,
+  .comercio-item:focus-within .comercio-oferta,
+  .comercio-item.is-open .comercio-oferta { opacity: 1; transform: translateY(0); }
+  /* En pantallas táctiles no existe el hover: mostramos la oferta al tocar */
+  @media (hover: none) {
+    .comercio-item:active .comercio-oferta { opacity: 1; transform: translateY(0); }
+  }
+  .comercio-oferta .etiqueta {
+    background: var(--lima);
+    color: var(--oscuro);
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+  .comercio-oferta strong { font-size: 15px; line-height: 1.25; }
+  .comercio-oferta small { font-size: 11px; color: var(--lima); font-weight: 600; }
+  .comercio-item .nombre {
+    padding: 12px;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--oscuro);
+  }
+  .comercio-item .rubro {
+    padding: 0 12px 16px;
+    font-size: 13px;
+    color: var(--gris-sec);
+  }
+
+  /* ============ BOTÓN GLOBAL LIMA (contacto y uso general) ============ */
+  .btn-publicar-perfil {
+    background: var(--lima);
+    color: var(--oscuro);
+    border: none;
+    border-radius: 14px;
+    padding: 12px 24px;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn-publicar-perfil:hover { filter: brightness(1.05); }
+
+  /* ============ APP DEMO (SCOPED) ============ */
+  .app-demo-section { max-width: 414px; margin: 30px auto 60px; }
+  .app-demo-section .phone {
+    width: 100%;
+    height: 88vh;
+    max-height: 860px;
+    background: var(--blanco);
+    border-radius: 34px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-demo-section .screen {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 70px;
+    position: relative;
+    background: var(--blanco);
+  }
+  .app-demo-section .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--oscuro);
+    color: var(--blanco);
+  }
+  .app-demo-section .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -1px;
+  }
+  .app-demo-section .logo-d {
+    background: var(--lima);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 30px;
+  }
+  .app-demo-section .logo-mas { color: var(--blanco); font-size: 28px; line-height: 1; }
+  .app-demo-section .icon-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: var(--blanco);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app-demo-section .icon-btn:active { background: rgba(255,255,255,0.2); }
+
+  .app-demo-section .search-bar {
+    padding: 12px 16px 4px;
+    background: var(--blanco);
+  }
+  .app-demo-section .search-bar input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--papel);
+    background: var(--papel);
+    font-size: 14px;
+    outline: none;
+  }
+  .app-demo-section .search-bar input:focus { border-color: var(--lima); }
+
+  .app-demo-section .categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 16px 12px;
+    scrollbar-width: none;
+  }
+  .app-demo-section .categories::-webkit-scrollbar { display: none; }
+  .app-demo-section .chip {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--papel);
+    background: var(--blanco);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gris-sec);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .app-demo-section .chip:hover { border-color: var(--lima); color: var(--lima); }
+  .app-demo-section .chip.active { background: var(--lima); color: var(--oscuro); border-color: var(--lima); }
+
+  .app-demo-section .section-title {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 0 16px 10px;
+    color: var(--oscuro);
+  }
+
+  .app-demo-section .promo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 16px 24px;
+  }
+  .app-demo-section .promo-card {
+    background: var(--blanco);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--papel);
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.15s;
+    display: flex;
+  }
+  .app-demo-section .promo-card:active { transform: scale(0.98); }
+  .app-demo-section .promo-img {
+    height: 100px;
+    background: var(--papel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-demo-section .promo-img .badge-desc {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--lima);
+    color: var(--oscuro);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 6px;
+    z-index: 2;
+  }
+  .app-demo-section .promo-info { padding: 10px 12px; flex: 1; display: flex; flex-direction: column; }
+  .app-demo-section .promo-nombre { font-weight: 500; font-size: 14px; margin-bottom: 2px; color: var(--oscuro); }
+  .app-demo-section .promo-categoria { font-size: 11px; color: var(--gris-sec); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .app-demo-section .promo-oferta { font-weight: 500; font-size: 14px; margin-bottom: 5px; color: var(--gris-osc); }
+  .app-demo-section .promo-footer { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gris-sec); margin-top: auto; }
+
+  .app-demo-section .mapa-wrap {
+    position: relative;
+    height: 56vh;
+    background: #F3F4EF;
+    border: 1px solid var(--papel);
+    border-radius: 16px;
+    margin: 0 16px 16px 16px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .app-demo-section .mapa-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 82% 16%, rgba(46,125,50,.16) 0 13%, transparent 13.5%),
+      radial-gradient(circle at 18% 86%, rgba(46,125,50,.10) 0 10%, transparent 10.5%),
+      linear-gradient(180deg, #F7F8F4, #ECEEE7);
+  }
+  .app-demo-section .mapa-lienzo {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    transition: transform .25s ease;
+  }
+  .app-demo-section .mapa-manzana {
+    position: absolute;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(28,28,26,.05);
+    border-radius: 6px;
+  }
+  .app-demo-section .mapa-parque {
+    position: absolute;
+    background: rgba(76,145,79,.24);
+    border-radius: 42% 58% 55% 45%;
+    border: 1px solid rgba(46,125,50,.18);
+  }
+  .app-demo-section .mapa-rio {
+    position: absolute;
+    width: 140%; height: 22px;
+    left: -20%; top: 86%;
+    background: rgba(120,170,200,.38);
+    transform: rotate(-7deg);
+    border-radius: 40px;
+  }
+  .app-demo-section .mapa-calle {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 4px;
+    z-index: 1;
+    box-shadow: 0 0 0 1px rgba(28,28,26,.04);
+  }
+  .app-demo-section .mapa-calle.h { height: 10px; left: 5%; right: 5%; }
+  .app-demo-section .mapa-calle.v { width: 10px; top: 10%; bottom: 10%; }
+  .app-demo-section .mapa-calle.principal { height: 16px; background: #FFFDF2; }
+  .app-demo-section .mapa-calle.principal.v { width: 16px; height: auto; }
+  .app-demo-section .mapa-etiqueta {
+    position: absolute;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: .4px;
+    color: var(--gris-sec);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .app-demo-section .mapa-ruta {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .app-demo-section .mapa-ruta.visible { opacity: 1; }
+  .app-demo-section .mapa-ruta polyline {
+    fill: none;
+    stroke: var(--oscuro);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: .7;
+  }
+  .app-demo-section .mapa-usuario {
+    position: absolute;
+    width: 26px; height: 26px;
+    background: var(--lima);
+    border-radius: 50%;
+    border: 3px solid var(--blanco);
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.4);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 900;
+    cursor: pointer;
+    isolation: isolate;
+  }
+  .app-demo-section .mapa-usuario::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    background: rgba(223,255,0,.4);
+    z-index: -1;
+    animation: pulso-usuario 2s ease-out infinite;
+  }
+  @keyframes pulso-usuario {
+    0% { transform: scale(.6); opacity: .9; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-demo-section .mapa-usuario::before { animation: none; }
+  }
+  .app-demo-section .mapa-marcador {
+    position: absolute;
+    width: 30px; height: 30px;
+    background: #fff;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid var(--papel);
+    box-shadow: 0 2px 6px rgba(28, 28, 26, 0.25);
+    z-index: 8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .app-demo-section .mapa-marcador .emoji { display: block; transform: rotate(45deg); }
+  .app-demo-section .mapa-marcador:hover { transform: rotate(-45deg) scale(1.12); }
+  .app-demo-section .mapa-marcador.activo {
+    transform: rotate(-45deg) scale(1.18);
+    box-shadow: 0 0 0 4px rgba(223,255,0,.4), 0 4px 10px rgba(28,28,26,.3);
+    z-index: 9;
+  }
+  .app-demo-section .mapa-marcador::after {
+    content: "";
+    position: absolute;
+    bottom: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid var(--papel);
+  }
+  .app-demo-section .mapa-marcador.almacenes { border-color: var(--lima); background: var(--lima); color: #1C1C1A; }
+  .app-demo-section .mapa-marcador.verdulerias { border-color: #2e7d32; background: #2e7d32; color: #fff; }
+  .app-demo-section .mapa-marcador.panaderias { border-color: #ef6c00; background: #ef6c00; color: #fff; }
+  .app-demo-section .mapa-marcador.carnicerias { border-color: #c62828; background: #c62828; color: #fff; }
+  .app-demo-section .mapa-marcador.kioscos { border-color: #7b1fa2; background: #7b1fa2; color: #fff; }
+  .app-demo-section .mapa-marcador.otros { border-color: #6b6b6b; background: #6b6b6b; color: #fff; }
+  .app-demo-section .mapa-info {
+    position: absolute;
+    top: 76px;
+    left: 26px;
+    right: 26px;
+    background: rgba(255,255,255,0.95);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--gris-sec);
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.1);
+    border: 1px solid var(--papel);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .app-demo-section .mapa-info .punto {
+    width: 10px; height: 10px;
+    background: var(--lima);
+    border-radius: 50%;
+    border: 2px solid var(--blanco);
+    box-shadow: 0 0 0 2px var(--lima);
+  }
+  .app-demo-section .mapa-controles {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .app-demo-section .mapa-btn {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 19px;
+    box-shadow: 0 2px 8px rgba(28, 28, 26, 0.15);
+  }
+  .app-demo-section .mapa-btn.activo { background: var(--lima); color: var(--oscuro); border-color: var(--lima); }
+  .app-demo-section .mapa-contador { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--oscuro); white-space: nowrap; }
+  .app-demo-section .mapa-zoom {
+    position: absolute;
+    left: 14px; bottom: 14px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .app-demo-section .mapa-zoom .mapa-btn { width: 36px; height: 36px; font-size: 17px; }
+  .app-demo-section .filtros-mapa {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 66px;
+    z-index: 25;
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    background: rgba(255,255,255,.97);
+    border: 1px solid var(--papel);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(28,28,26,.16);
+  }
+  .app-demo-section .filtros-mapa.visible { display: flex; }
+  .app-demo-section .filtros-mapa button {
+    padding: 6px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--papel);
+    background: var(--blanco);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gris-sec);
+    cursor: pointer;
+  }
+  .app-demo-section .filtros-mapa button.activo { background: var(--lima); color: var(--oscuro); border-color: var(--lima); }
+  .app-demo-section .popup-mapa {
+    position: absolute;
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 150px;
+    box-shadow: 0 4px 12px rgba(28, 28, 26, 0.15);
+    z-index: 30;
+    pointer-events: none;
+    display: none;
+  }
+  .app-demo-section .popup-mapa.visible { display: block; }
+  .app-demo-section .popup-mapa .nombre { font-weight: 500; color: var(--oscuro); font-size: 14px; margin-bottom: 2px; }
+  .app-demo-section .popup-mapa .rub { font-size: 11px; color: var(--gris-sec); text-transform: uppercase; margin-bottom: 6px; }
+  .app-demo-section .popup-mapa .oferta { font-weight: 500; color: var(--gris-osc); font-size: 13px; margin-bottom: 4px; }
+  .app-demo-section .popup-mapa .dir { font-size: 11px; color: var(--gris-sec); }
+
+  .app-demo-section .form-publicar { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .app-demo-section .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .app-demo-section .form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gris-sec);
+  }
+  .app-demo-section .form-group input,
+  .app-demo-section .form-group select,
+  .app-demo-section .form-group textarea {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--papel);
+    background: var(--papel);
+    font-size: 14px;
+    outline: none;
+    resize: none;
+  }
+  .app-demo-section .btn-publicar {
+    margin-top: 4px;
+    padding: 15px;
+    background: var(--lima);
+    color: var(--oscuro);
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .app-demo-section .btn-publicar:disabled { opacity: 0.6; cursor: not-allowed; }
+  .app-demo-section .btn-publicar:hover:not(:disabled) { filter: brightness(1.05); }
+  .app-demo-section .msg {
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--oscuro);
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    text-align: center;
+  }
+
+  .app-demo-section .perfil-card { padding: 20px 16px; }
+  .app-demo-section .perfil-header { text-align: center; margin-bottom: 20px; }
+  .app-demo-section .avatar {
+    width: 72px; height: 72px;
+    background: var(--oscuro);
+    color: var(--blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 500;
+    margin: 0 auto 12px;
+    box-shadow: 0 4px 12px rgba(28, 28, 26, 0.35);
+  }
+  .app-demo-section .perfil-nombre { font-size: 20px; font-weight: 500; color: var(--oscuro); margin-bottom: 4px; }
+  .app-demo-section .perfil-sub { color: var(--gris-sec); font-size: 14px; margin-bottom: 2px; }
+  .app-demo-section .perfil-rubro { font-size: 13px; color: var(--gris-osc); font-weight: 500; margin-bottom: 16px; }
+  .app-demo-section .perfil-actions { display: flex; gap: 10px; margin-bottom: 22px; }
+  .app-demo-section .btn-outline {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--papel);
+    background: var(--blanco);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--oscuro);
+    cursor: pointer;
+  }
+  .app-demo-section .btn-outline:hover { background: var(--papel); }
+  .app-demo-section .btn-publicar-perfil { width: 100%; padding: 14px; font-size: 16px; margin-bottom: 12px; }
+  .app-demo-section .btn-sec {
+    width: 100%;
+    padding: 12px;
+    background: var(--oscuro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .app-demo-section .divider { height: 1px; background: var(--papel); margin: 20px 0; }
+  .app-demo-section .login-box { padding: 20px 16px; }
+  .app-demo-section .login-box h3 { font-size: 18px; margin-bottom: 16px; color: var(--oscuro); }
+  .app-demo-section .login-box p.intro { font-size: 13px; color: var(--gris-sec); margin-bottom: 16px; }
+  .app-demo-section .rol-btn {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--papel);
+    background: var(--blanco);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--oscuro);
+    cursor: pointer;
+    text-align: left;
+    padding-left: 16px;
+  }
+  .app-demo-section .rol-btn:hover { background: var(--papel); border-color: var(--lima); color: var(--lima); }
+  .app-demo-section .registro-comercio { padding: 16px; }
+  .app-demo-section .registro-comercio h3 { font-size: 17px; margin-bottom: 14px; color: var(--oscuro); }
+  .app-demo-section .btn-guardar-comercio {
+    width: 100%;
+    padding: 14px;
+    background: var(--lima);
+    color: var(--oscuro);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  .app-demo-section .oferta-propia {
+    background: var(--blanco);
+    border: 1px solid var(--papel);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .app-demo-section .oferta-propia .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .app-demo-section .oferta-propia .titulo { font-weight: 500; font-size: 15px; color: var(--oscuro); }
+  .app-demo-section .oferta-propia .estado {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--papel);
+    color: var(--gris-osc);
+  }
+  .app-demo-section .oferta-propia .desc { font-size: 13px; color: var(--gris-sec); margin-bottom: 4px; }
+  .app-demo-section .oferta-propia .footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--gris-sec); }
+  .app-demo-section .vacila {
+    text-align: center;
+    color: var(--gris-sec);
+    padding: 30px 16px;
+    font-size: 14px;
+  }
+  .app-demo-section .vacila .emoji { font-size: 36px; margin-bottom: 8px; display: block; }
+
+  .app-demo-section .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: var(--blanco);
+    border-top: 1px solid var(--papel);
+    display: flex;
+    z-index: 50;
+    padding: 4px 0;
+  }
+  .app-demo-section .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--gris-sec);
+    padding-top: 2px;
+  }
+  .app-demo-section .nav-item.active { color: var(--lima); }
+
+  .app-demo-section .view { display: none; position: relative; }
+  .app-demo-section .view.active { display: block; }
+
+  .app-demo-section .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 28, 26, 0.5);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .app-demo-section .modal-content {
+    background: var(--blanco);
+    width: 100%;
+    max-width: 400px;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+  }
+  .app-demo-section .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--gris-sec);
+    line-height: 1;
+  }
+  .app-demo-section .modal-imagen { height: 150px; background: var(--papel); display: flex; align-items: center; justify-content: center; font-size: 42px; }
+  .app-demo-section .modal-body { padding: 20px; flex: 1; overflow-y: auto; }
+  .app-demo-section .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--gris-osc);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .app-demo-section .modal-body h2 { font-size: 20px; margin: 0 0 8px; line-height: 1.3; }
+  .app-demo-section .modal-comercio { font-weight: 500; font-size: 15px; color: var(--oscuro); margin-bottom: 8px; }
+  .app-demo-section .modal-descripcion { font-size: 14px; color: var(--gris-sec); margin-bottom: 12px; line-height: 1.5; }
+  .app-demo-section .modal-precio {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .app-demo-section .precio-original { font-size: 13px; color: var(--gris-sec); text-decoration: line-through; }
+  .app-demo-section .precio-oferta { font-size: 22px; font-weight: 500; color: var(--gris-osc); }
+  .app-demo-section .modal-dato { font-size: 13px; color: var(--gris-sec); margin: 4px 0; display: flex; align-items: center; gap: 6px; }
+  .app-demo-section .modal-actions { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--papel); }
+  .app-demo-section .modal-actions button { flex: 1; padding: 11px; border-radius: 12px; font-weight: 500; font-size: 13px; cursor: pointer; border: none; }
+  .app-demo-section .modal-actions .btn-outline { background: var(--blanco); border: 1px solid var(--papel); color: var(--oscuro); }
+  .app-demo-section .modal-actions .btn-outline:hover { background: var(--papel); }
+  .app-demo-section .modal-actions .btn-primary { background: var(--lima); color: var(--blanco); }
+
+  @media (max-width: 768px) {
+    .site-header .inner { flex-direction: column; gap: 12px; align-items: stretch; }
+    .nav-btn { width: 100%; text-align: center; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .venta-grid { grid-template-columns: 1fr; }
+    .flujos-grid { grid-template-columns: 1fr 1fr; }
+    .flujos-grid::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="inner">
+    <div class="logo">
+      <img src="assets/logo-dale.png" alt="DALE+" class="logo-img" data-emoji="D+">
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="toggleDarkMode()" title="Modo oscuro">💡</button>
+      <button class="nav-btn active" data-section="presentacion">Presentación</button>
+      <button class="nav-btn" data-section="demo">Demo App</button>
+      <button class="nav-btn" data-section="planes">Planes</button>
+      <button class="nav-btn" data-section="contacto">Contacto</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECCIÓN: PRESENTACIÓN ============ -->
+<section id="presentacion" class="section active">
+  <div class="hero">
+    <div class="logo">
+      <img src="assets/logo-dale.png" alt="DALE+" class="logo-img" data-emoji="D+">
+    </div>
+    <p class="eslogan">Tu barrio. Más oportunidades.</p>
+    <p class="sub">La plataforma digital que conecta a los pequeños comercios de cercanía con los vecinos que viven a pocas cuadras de sus casas.</p>
+  </div>
+
+  <div class="seccion-titulo"><span class="num">1</span>¿Qué es DALE+?</div>
+  <p class="lead">DALE+ es una aplicación móvil que crea un espacio digital donde los comercios de barrio publican ofertas, descuentos, promociones y novedades, y los vecinos las descubren fácilmente cerca de sus hogares.</p>
+  <div style="background: var(--blanco); border-left: 4px solid var(--lima); padding: 16px 20px; border-radius: 0 12px 12px 0; font-style: italic; color: var(--gris-sec); margin-bottom: 30px;">
+    "DALE+ nace para que los pequeños comercios tengan más visibilidad, los vecinos encuentren mejores oportunidades y los barrios crezcan a través del comercio local."
+  </div>
+
+  <div class="seccion-titulo"><span class="num">2</span>El problema que resolvemos</div>
+  <div class="grid-2">
+    <div class="tarjeta">
+      <h3>Para los comercios</h3>
+      <ul>
+        <li><div class="check">✓</div><div class="texto"><div class="titulo">Poco alcance</div><div class="desc">Dependían solo de los clientes que pasan por la puerta.</div></div></li>
+        <li><div class="check">✓</div><div class="texto"><div class="titulo">Sin presupuesto publicitario</div><div class="desc">No podían invertir en publicidad pagada.</div></div></li>
+        <li><div class="check">✓</div><div class="texto"><div class="titulo">Ofertas dispersas</div><div class="desc">Las promociones estaban en distintas redes sociales.</div></div></li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3>Para los vecinos</h3>
+      <ul>
+        <li><div class="check">✓</div><div class="texto"><div class="titulo">Desconocimiento</div><div class="desc">No sabían qué ofertas existían cerca de sus hogares.</div></div></li>
+        <li><div class="check">✓</div><div class="texto"><div class="titulo">Búsqueda difícil</div><div class="desc">Tenían que buscar promo a promo en distintas redes.</div></div></li>
+        <li><div class="check">✓</div><div class="texto"><div class="titulo">Competencia desleal</div><div class="desc">Dificultades para competir con grandes cadenas y supermercados.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="seccion-titulo"><span class="num">3</span>Cómo funciona</div>
+  <p class="lead">DALE+ tiene dos tipos de usuarios: comercios y vecinos. Cada uno usa la app de forma diferente.</p>
+  <div class="flujos-grid">
+    <h3 class="flujos-titulo">🏪 Para Comercios</h3>
+    <h3 class="flujos-titulo">👤 Para Vecinos</h3>
+    <div class="tarjeta paso-card c1">
+      <div class="paso-titulo">1. Registrar negocio</div>
+      <div class="paso-desc">Perfil con nombre, dirección, fotos, horarios y rubro.</div>
+    </div>
+    <div class="tarjeta paso-card c2">
+      <div class="paso-titulo">2. Publicar ofertas</div>
+      <div class="paso-desc">Título, descuento, imágenes y fecha de vencimiento.</div>
+    </div>
+    <div class="tarjeta paso-card c3">
+      <div class="paso-titulo">3. Llegar a vecinos</div>
+      <div class="paso-desc">Promociones visibles en el mapa e inicio de usuarios cercanos.</div>
+    </div>
+    <div class="tarjeta paso-card c4">
+      <div class="paso-titulo">4. Estadísticas</div>
+      <div class="paso-desc">Consultá visualizaciones e interés de los clientes.</div>
+    </div>
+    <div class="tarjeta paso-card v1">
+      <div class="paso-titulo">1. Registro gratis</div>
+      <div class="paso-desc">Cuenta gratuita en segundos.</div>
+    </div>
+    <div class="tarjeta paso-card v2">
+      <div class="paso-titulo">2. Explorar barrio</div>
+      <div class="paso-desc">Promociones cercanas según tu ubicación.</div>
+    </div>
+    <div class="tarjeta paso-card v3">
+      <div class="paso-titulo">3. Buscar y guardar</div>
+      <div class="paso-desc">Filtrá por categoría y guardá favoritas.</div>
+    </div>
+    <div class="tarjeta paso-card v4">
+      <div class="paso-titulo">4. Notificaciones</div>
+      <div class="paso-desc">Avisos de nuevas ofertas en tiempo real.</div>
+    </div>
+  </div>
+
+  <div class="seccion-titulo"><span class="num">4</span>Pantallas de la aplicación</div>
+  <p class="lead">Así se ve DALE+ desde el celular. A continuación mostramos las pantallas principales y su función.</p>
+  <div class="capturas">
+    <!-- Inicio -->
+    <div class="captura">
+      <div class="cabecera">
+        <div class="logo-mini"><img src="assets/logo-dale.png" alt="DALE+" data-emoji="D+"></div>
+        <span>🔔</span>
+      </div>
+      <div class="cuerpo">
+        <div class="eyebrow-ligera">Buscador</div>
+        <div class="mock-buscar">Buscar comercios, productos u ofertas...</div>
+        <div class="etiqueta">Categorías</div>
+        <div style="display:flex; gap:8px; overflow-x:auto;">
+          <span class="chip-mini activo">Todos</span>
+          <span class="chip-mini">Almacenes</span>
+          <span class="chip-mini">Verdulerías</span>
+          <span class="chip-mini">Panaderías</span>
+          <span class="chip-mini">Carnicerías</span>
+          <span class="chip-mini">Kioscos</span>
+        </div>
+        <div class="eyebrow mt-8">Destacadas en Merlo</div>
+        <div style="flex:1; display:flex; gap:12px;">
+          <div class="tarjeta-mini">
+            <span class="icono">🛒</span>
+            <div class="info">
+              <div class="nombre">Almacén Don Juan</div>
+              <div class="rub">Almacenes</div>
+              <div class="oferta">20% OFF en azúcar</div>
+              <div class="pie">📍 Av. Libertad 450 · 30 nov</div>
+            </div>
+          </div>
+          <div class="tarjeta-mini">
+            <span class="icono">🥕</span>
+            <div class="info">
+              <div class="nombre">Verdulería La Fresca</div>
+              <div class="rub">Verdulerías</div>
+              <div class="oferta">2x1 en tomates</div>
+              <div class="pie">📍 Rivadavia 1200 · 28 nov</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="captura">
+      <div class="cabecera">
+        <button class="mock-back">←</button>
+        <div class="logo-mini"><img src="assets/logo-dale.png" alt="DALE+" data-emoji="D+"></div>
+        <span>📍</span>
+      </div>
+      <div class="cuerpo">
+        <div class="eyebrow mt-4">Ubicación simulada · Merlo, Buenos Aires</div>
+        <div class="mock-mapa">
+          <span class="mock-calle-nombre h">Av. Rivadavia</span>
+          <span class="mock-calle-nombre v">Merlo</span>
+          <div class="mock-usuario">Tú</div>
+          <div class="mock-pin" style="top:20%; left:12%;">🛒</div>
+          <div class="mock-pin verde" style="top:45%; left:62%;">🥕</div>
+          <div class="mock-pin naranja" style="top:68%; left:28%;">🥖</div>
+          <div class="mock-mapa-btn">📍</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perfil cliente -->
+    <div class="captura">
+      <div class="cabecera">
+        <button class="mock-back">←</button>
+        <div class="logo-mini"><img src="assets/logo-dale.png" alt="DALE+" data-emoji="D+"></div>
+        <span>👤</span>
+      </div>
+      <div class="cuerpo">
+        <div class="centro-texto">
+          <div class="mock-avatar">U</div>
+          <div class="nombre" style="font-weight:500; font-size:17px; color:var(--oscuro);">Vecino DALE+</div>
+          <div class="mock-sub">Barrio de Merlo, Buenos Aires</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="mock-btn">Mis favoritas</button>
+          <button class="mock-btn">Notificaciones</button>
+        </div>
+        <div class="mock-divider"></div>
+        <div class="eyebrow mb-10">Tu promoción guardada</div>
+        <div class="tarjeta-mini">
+          <span class="icono">❤️</span>
+          <div class="info">
+            <div class="nombre">Verdulería La Fresca</div>
+            <div class="rub">Verdulerías</div>
+            <div class="oferta">2x1 en tomates</div>
+            <div class="pie">📍 Rivadavia 1200 · 28 nov</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perfil comercio -->
+    <div class="captura">
+      <div class="cabecera">
+        <button class="mock-back">←</button>
+        <div class="logo-mini"><img src="assets/logo-dale.png" alt="DALE+" data-emoji="D+"></div>
+        <span>🏪</span>
+      </div>
+      <div class="cuerpo">
+        <div class="centro-texto">
+          <div class="mock-avatar">🏪</div>
+          <div class="nombre" style="font-weight:500; font-size:17px; color:var(--oscuro);">Mi Comercio</div>
+          <div class="mock-sub corto">Merlo, Buenos Aires</div>
+          <div class="mock-rubro">Almacenes</div>
+        </div>
+        <button class="mock-btn-lima">+ Publicar nueva oferta</button>
+        <button class="mock-btn ancho">Editar perfil del negocio</button>
+        <div class="mock-divider"></div>
+        <div style="font-weight:500; font-size:14px; margin-bottom:10px;">Horarios de atención</div>
+        <div style="font-size:13px; color:var(--gris-sec); margin-bottom:4px; font-weight:500;">Lunes a Viernes</div>
+        <div class="mock-sub">9:00 - 20:00</div>
+        <div style="font-weight:500; font-size:14px; margin-bottom:8px;">Tus ofertas activas</div>
+        <div class="mock-vacio">
+          <div class="mock-vacio-icono">📭</div>
+          Aún no tenés ofertas publicadas.
+        </div>
+      </div>
+    </div>
+
+    <!-- Publicar oferta -->
+    <div class="captura">
+      <div class="cabecera">
+        <button class="mock-back">←</button>
+        <div class="logo-mini"><img src="assets/logo-dale.png" alt="DALE+" data-emoji="D+"></div>
+        <span>←</span>
+      </div>
+      <div class="cuerpo">
+        <div class="campo-titulo">Nombre del comercio</div>
+        <div class="mock-field oscuro">Mi Comercio (precargado)</div>
+        <div class="campo-titulo">Categoría</div>
+        <div class="mock-field">Almacenes (precargado)</div>
+        <div class="campo-titulo">Título de la oferta</div>
+        <input type="text" placeholder="Ej: 2x1 en tomates" class="mock-input">
+        <div class="campo-titulo">Descuento</div>
+        <input type="text" placeholder="Ej: 20% OFF o 2 por 1" class="mock-input">
+        <button class="mock-btn-lima compacto">Publicar promoción</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="nota-centro">
+    Las capturas son una simulación funcional del prototipo de DALE+. Algunos elementos están en desarrollo (mapa en tiempo real, notificaciones push, estadísticas avanzadas).
+  </p>
+
+  <div class="seccion-titulo"><span class="num">5</span>Comercios adheridos</div>
+  <p class="lead">Estos son algunos de los comercios de cercanía que ya forman parte de DALE+ y publican sus ofertas en nuestra plataforma.</p>
+  <div class="comercios-grid">
+    <div class="comercio-item" data-rubro="almacenes">
+      <img src="comercios/comercio-1.jpg" alt="Comercio adherido 1" loading="lazy" decoding="async" data-emoji="🛒">
+      <div class="comercio-oferta">
+        <span class="etiqueta">Oferta destacada</span>
+        <strong>20% OFF en azúcar 1kg</strong>
+        <small>Vence en 3 días</small>
+      </div>
+      <div class="nombre">Almacén Don Juan</div>
+      <div class="rubro">Almacenes · Merlo</div>
+    </div>
+    <div class="comercio-item" data-rubro="verdulerias">
+      <img src="comercios/comercio-2.jpg" alt="Comercio adherido 2" loading="lazy" decoding="async" data-emoji="🥕">
+      <div class="comercio-oferta">
+        <span class="etiqueta">Oferta destacada</span>
+        <strong>2x1 en tomates</strong>
+        <small>Solo esta semana</small>
+      </div>
+      <div class="nombre">Verdulería La Fresca</div>
+      <div class="rubro">Verdulerías · Merlo</div>
+    </div>
+    <div class="comercio-item" data-rubro="panaderias">
+      <img src="comercios/comercio-3.jpg" alt="Comercio adherido 3" loading="lazy" decoding="async" data-emoji="🥖">
+      <div class="comercio-oferta">
+        <span class="etiqueta">Oferta destacada</span>
+        <strong>Pan de campo 2x1</strong>
+        <small>Hasta el domingo</small>
+      </div>
+      <div class="nombre">Panadería El Trigo</div>
+      <div class="rubro">Panaderías · Merlo</div>
+    </div>
+    <div class="comercio-item" data-rubro="carnicerias">
+      <img src="comercios/comercio-4.jpg" alt="Comercio adherido 4" loading="lazy" decoding="async" data-emoji="🥩">
+      <div class="comercio-oferta">
+        <span class="etiqueta">Oferta destacada</span>
+        <strong>15% OFF en carne picada</strong>
+        <small>Vence hoy</small>
+      </div>
+      <div class="nombre">Carnicería El Gaucho</div>
+      <div class="rubro">Carnicerías · Merlo</div>
+    </div>
+    <div class="comercio-item" data-rubro="kioscos">
+      <img src="comercios/comercio-5.jpg" alt="Comercio adherido 5" loading="lazy" decoding="async" data-emoji="🍦">
+      <div class="comercio-oferta">
+        <span class="etiqueta">Oferta destacada</span>
+        <strong>Helados 2 por $900</strong>
+        <small>Vence en 3 días</small>
+      </div>
+      <div class="nombre">Kiosco La Esquina</div>
+      <div class="rubro">Kioscos · Merlo</div>
+    </div>
+    <div class="comercio-item" data-rubro="ferreterias">
+      <img src="comercios/comercio-6.jpg" alt="Comercio adherido 6" loading="lazy" decoding="async" data-emoji="🔧">
+      <div class="comercio-oferta">
+        <span class="etiqueta">Oferta destacada</span>
+        <strong>20% OFF en tornillería</strong>
+        <small>Solo esta semana</small>
+      </div>
+      <div class="nombre">Ferretería El Clavo</div>
+      <div class="rubro">Ferreterías · Merlo</div>
+    </div>
+  </div>
+  <p class="nota-centro">
+    ¿Tu negocio no está aquí? <button type="button" class="btn-registro-inline" data-section="planes">Registrá tu comercio</button> y sumate a DALE+.
+  </p>
+</section>
+
+<!-- ============ SECCIÓN: DEMO APP ============ -->
+<section id="demo" class="section">
+  <div class="seccion-titulo primero">Demo en vivo de la aplicación</div>
+  <p class="lead corto">Navegá por la app como lo haría un usuario real. El mapa está centrado en Merlo, Buenos Aires con comercios simulados.</p>
+
+  <div class="app-demo-section">
+    <div class="phone">
+      <div class="screen" id="app">
+        <!-- INICIO -->
+        <section id="view-home" class="view active">
+          <header class="app-header">
+            <div class="logo"><span class="logo-d">D</span><span class="logo-mas">+</span></div>
+            <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+          </header>
+          <div class="search-bar"><input type="text" placeholder="Buscar comercios, productos u ofertas..."></div>
+          <div class="categories">
+            <button class="chip active" onclick="app.filtrar('todos', this)">Todos</button>
+            <button class="chip" onclick="app.filtrar('almacenes', this)">Almacenes</button>
+            <button class="chip" onclick="app.filtrar('verdulerias', this)">Verdulerías</button>
+            <button class="chip" onclick="app.filtrar('panaderias', this)">Panaderías</button>
+            <button class="chip" onclick="app.filtrar('carnicerias', this)">Carnicerías</button>
+            <button class="chip" onclick="app.filtrar('kioscos', this)">Kioscos</button>
+            <button class="chip" onclick="app.filtrar('otros', this)">Más</button>
+          </div>
+          <div class="section-title">Destacadas en Merlo</div>
+          <div id="grid-promociones" class="promo-grid"></div>
+        </section>
+
+        <!-- MAPA -->
+        <section id="view-mapa" class="view">
+          <header class="app-header">
+            <button class="icon-btn" onclick="app.nav('view-home')">←</button>
+            <div class="logo"><span class="logo-d">D</span><span class="logo-mas">+</span></div>
+            <button class="icon-btn" aria-label="Ubicación">📍</button>
+          </header>
+          <div class="mapa-info">
+            <div class="punto"></div>
+            <div>
+              <div style="font-weight:500; color:#1C1C1A; font-size:13px;">Ubicación simulada</div>
+              <div style="font-size:11px; color:#5A5A54;">Merlo, Buenos Aires</div>
+            </div>
+            <span class="mapa-contador" id="mapa-contador">5 ofertas cerca</span>
+          </div>
+          <div class="mapa-wrap" id="mapa-wrap"></div>
+          <div class="mapa-zoom">
+            <button class="mapa-btn" onclick="app.zoomMapa(1)" aria-label="Acercar mapa">+</button>
+            <button class="mapa-btn" onclick="app.zoomMapa(-1)" aria-label="Alejar mapa">−</button>
+          </div>
+          <div class="mapa-controles">
+            <button class="mapa-btn activo" onclick="app.centrarUbicacion()" title="Mi ubicación">📍</button>
+            <button class="mapa-btn" id="btn-capas" onclick="app.alternarCapas()" title="Filtros y capas">⚙️</button>
+          </div>
+          <div class="filtros-mapa" id="filtros-mapa">
+            <button data-cat="todos" class="activo">Todos</button>
+            <button data-cat="almacenes">Almacenes</button>
+            <button data-cat="verdulerias">Verdulerías</button>
+            <button data-cat="panaderias">Panaderías</button>
+            <button data-cat="carnicerias">Carnicerías</button>
+            <button data-cat="kioscos">Kioscos</button>
+          </div>
+          <div id="popup-mapa" class="popup-mapa">
+            <div class="nombre" id="popup-nombre">Nombre</div>
+            <div class="rub" id="popup-rub">Rubro</div>
+            <div class="oferta" id="popup-oferta">Oferta</div>
+            <div class="dir" id="popup-dir">Dirección</div>
+          </div>
+        </section>
+
+        <!-- PUBLICAR OFERTA -->
+        <section id="view-publicar" class="view">
+          <header class="app-header">
+            <div class="logo">Publicar oferta</div>
+            <button class="icon-btn" onclick="app.nav('view-perfil')">←</button>
+          </header>
+          <div id="acceso-publicar" class="acceso-bloqueado">
+            <div class="acceso-icono">🔒</div>
+            <div class="acceso-titulo">Solo comercios registrados</div>
+            <div class="acceso-texto">Registrá tu negocio desde el Perfil para poder publicar ofertas.</div>
+            <button class="btn-publicar-perfil" onclick="app.nav('view-perfil')">Ir a Perfil</button>
+          </div>
+          <form id="form-publicar" class="form-publicar" style="display:none;" onsubmit="return app.publicar(event)">
+            <div class="form-group">
+              <label>Título de la oferta</label>
+              <input type="text" id="pub-titulo" placeholder="Ej: 2x1 en tomates" required>
+            </div>
+            <div class="form-group">
+              <label>Descuento</label>
+              <input type="text" id="pub-descuento" placeholder="Ej: 20% OFF o 2 por 1" required>
+            </div>
+            <button type="submit" class="btn-publicar">Publicar promoción</button>
+          </form>
+          <div id="msg-publicar" class="msg"></div>
+        </section>
+
+        <!-- PERFIL -->
+        <section id="view-perfil" class="view">
+          <header class="app-header">
+            <div class="logo">Perfil</div>
+            <button class="icon-btn" onclick="app.nav('view-home')">←</button>
+          </header>
+          <!-- Sesión no iniciada -->
+          <div id="perfil-sesion" class="login-box">
+            <h3>Iniciar sesión</h3>
+            <p class="intro">Elegí cómo entrás a DALE+</p>
+            <button class="rol-btn" onclick="app.modoCliente()">👤 Vecino / Cliente</button>
+            <button class="rol-btn" onclick="app.modoRegistroComercio()">🏪 Dueño de comercio</button>
+            <div class="nota-corta">Registro rápido y gratuito.</div>
+          </div>
+          <!-- Registro de comercio -->
+          <div id="perfil-registro-comercio" class="registro-comercio" style="display:none;">
+            <h3>Registrar mi negocio</h3>
+            <div class="form-group">
+              <label>Nombre del comercio</label>
+              <input type="text" id="reg-nombre" placeholder="Ej: Almacén Don Juan">
+            </div>
+            <div class="form-group">
+              <label>Categoría / Rubro</label>
+              <select id="reg-rubro">
+                <option value="almacenes">Almacenes</option>
+                <option value="verdulerias">Verdulerías</option>
+                <option value="panaderias">Panaderías</option>
+                <option value="carnicerias">Carnicerías</option>
+                <option value="kioscos">Kioscos</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Dirección en Merlo</label>
+              <input type="text" id="reg-direccion" placeholder="Calle y altura">
+            </div>
+            <div class="form-group">
+              <label>Días de atención</label>
+              <input type="text" id="reg-dias" placeholder="Ej: Lunes a Sábados">
+            </div>
+            <div class="form-group">
+              <label>Horario de atención</label>
+              <input type="text" id="reg-horario" placeholder="Ej: 9:00 - 20:00">
+            </div>
+            <button class="btn-guardar-comercio" onclick="app.guardarComercio()">Registrar negocio</button>
+            <button class="btn-outline mt-8" onclick="app.cancelarRegistro()">Volver</button>
+          </div>
+          <!-- Perfil cliente -->
+          <div id="perfil-cliente" class="perfil-card" style="display:none;">
+            <div class="perfil-header">
+              <div class="avatar">U</div>
+              <div class="perfil-nombre" id="cli-nombre">Vecino DALE+</div>
+              <div class="perfil-sub">Barrio de Merlo, Buenos Aires</div>
+            </div>
+            <div class="perfil-actions">
+              <button class="btn-outline" type="button">Mis favoritas</button>
+              <button class="btn-outline" onclick="app.misNotificaciones()">Notificaciones</button>
+            </div>
+            <div class="divider"></div>
+            <div class="eyebrow mb-10">Tu promoción guardada</div>
+            <div class="oferta-propia">
+              <div class="top">
+                <div class="titulo">2x1 en tomates</div>
+                <div class="estado">Guardada</div>
+              </div>
+              <div class="desc">Tomates redondos de huerta local.</div>
+              <div class="footer">
+                <span>Verdulerías</span>
+                <span>📍 Rivadavia 1200 · 28 nov</span>
+              </div>
+            </div>
+            <button class="btn-sec" onclick="app.cerrarSesion()">Cerrar sesión</button>
+          </div>
+          <!-- Perfil comercio -->
+          <div id="perfil-comercio" class="perfil-card" style="display:none;">
+            <div class="perfil-header">
+              <div class="avatar">🏪</div>
+              <div class="perfil-nombre" id="emp-nombre">Mi Comercio</div>
+              <div class="perfil-sub" id="emp-direccion">Merlo, Buenos Aires</div>
+              <div class="perfil-rubro" id="emp-rubro">Rubro</div>
+            </div>
+            <div class="bloque-horarios">
+              <div class="subtitulo">Horarios de atención</div>
+              <div id="emp-dias" class="dato-secundario">Lunes a Viernes</div>
+              <div id="emp-horario" class="dato-secundario tenue">9:00 - 20:00</div>
+            </div>
+            <button class="btn-publicar-perfil" onclick="app.abrirPublicarDesdePerfil()">+ Publicar nueva oferta</button>
+            <button class="btn-outline" onclick="app.editarPerfilComercio()">Editar perfil del negocio</button>
+            <div class="divider"></div>
+            <div class="subtitulo grande">Tus ofertas activas</div>
+            <div id="lista-ofertas-propias"></div>
+            <div class="vacila" style="display:none;" id="vacila-ofertas">
+              <span class="emoji">📭</span>
+              Aún no tenés ofertas publicadas. Publicá tu primera promoción para llegar a los vecinos de Merlo.
+            </div>
+            <button class="btn-sec" onclick="app.cerrarSesion()">Cerrar sesión</button>
+          </div>
+        </section>
+
+        <!-- MODAL DETALLE -->
+        <div id="modal-detalle" class="modal">
+          <div class="modal-content">
+            <button class="modal-close" onclick="app.cerrarModal()">×</button>
+            <div id="modal-imagen" class="modal-imagen">📦</div>
+            <div class="modal-body">
+              <span id="modal-badge" class="badge">Destacada</span>
+              <h2 id="modal-titulo">Título de la oferta</h2>
+              <div id="modal-comercio" class="modal-comercio">Nombre del comercio</div>
+              <p id="modal-descripcion">Descripción de la promoción.</p>
+              <div class="modal-precio">
+                <span id="modal-precio-orig" class="precio-original">$1.000</span>
+                <span id="modal-precio-oferta" class="precio-oferta">$800</span>
+              </div>
+              <div class="modal-dato">📍 <span id="modal-direccion">Merlo, Buenos Aires</span></div>
+              <div class="modal-dato">📅 <span id="modal-vencimiento">Vence pronto</span></div>
+              <div class="modal-actions">
+                <button class="btn-outline" onclick="app.cerrarModal()">Compartir</button>
+                <button class="btn-primary">Guardar promoción</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-item active" onclick="app.nav('view-home')">🏠<br>Inicio</button>
+        <button class="nav-item" onclick="app.nav('view-mapa')">🗺️<br>Mapa</button>
+        <button class="nav-item" onclick="app.nav('view-perfil')">👤<br>Perfil</button>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN: PLANES ============ -->
+<section id="planes" class="section">
+  <div class="intro">
+    <h2>Tres formas de estar en la guía</h2>
+    <p>Elegí el plan que mejor se adapte a tu negocio. No hay plan gratuito permanente: DALE+ se financia con los comercios que eligen crecer en la plataforma.</p>
+  </div>
+
+  <div class="plans-grid">
+    <!-- Plan 1 -->
+    <div class="plan-card">
+      <div class="plan-badge plan1">Plan 1 de 3</div>
+      <h3>DALE+ Barrio+</h3>
+      <div class="price">$2.990<span>/mes</span></div>
+      <div class="plan-desc">Para comercios independientes que quieren destacar y vender más en su zona.</div>
+      <ul class="plan-features">
+        <li><div class="check">✓</div>Perfil comercial completo</li>
+        <li><div class="check">✓</div>Ofertas destacadas en el inicio</li>
+        <li><div class="check">✓</div>Hasta 3 imágenes por oferta</li>
+        <li><div class="check">✓</div>Estadísticas mejoradas (clics y guardados)</li>
+        <li><div class="check">✓</div>Cupones descargables para clientes</li>
+        <li><div class="check">✓</div>Soporte por WhatsApp prioritario</li>
+      </ul>
+      <button class="btn-plan paid">Elegir Barrio+</button>
+    </div>
+
+    <!-- Plan 2 -->
+    <div class="plan-card">
+      <div class="plan-badge plan2">Plan 2 de 3</div>
+      <h3>DALE+ Local</h3>
+      <div class="price">$5.990<span>/mes</span></div>
+      <div class="plan-desc">Para comercios que quieren aparecer primero y atraer más clientes de la zona.</div>
+      <ul class="plan-features">
+        <li><div class="check">✓</div>Todo del plan Barrio+</li>
+        <li><div class="check">✓</div>Publicaciones patrocinadas (aparecen primero)</li>
+        <li><div class="check">✓</div>Cupones ilimitados</li>
+        <li><div class="check">✓</div>Estadísticas avanzadas (horarios pico, zona de influencia)</li>
+        <li><div class="check">✓</div>Publicar en múltiples categorías</li>
+        <li><div class="check">✓</div>Ícono más grande en el mapa</li>
+      </ul>
+      <button class="btn-plan paid">Elegir Local</button>
+    </div>
+
+    <!-- Plan 3 -->
+    <div class="plan-card">
+      <div class="plan-badge plan3">Plan 3 de 3</div>
+      <h3>DALE+ Premium</h3>
+      <div class="price">$9.990<span>/mes</span></div>
+      <div class="plan-desc">Para comercios con varias sucursales o que buscan máxima visibilidad exclusiva.</div>
+      <ul class="plan-features">
+        <li><div class="check">✓</div>Todo del plan Local</li>
+        <li><div class="check">✓</div>Hasta 5 sucursales en una sola cuenta</li>
+        <li><div class="check">✓</div>Panel de administración centralizado</li>
+        <li><div class="check">✓</div>Banner publicitario dentro de la app</li>
+        <li><div class="check">✓</div>Informe mensual personalizado</li>
+        <li><div class="check">✓</div>Gerente de cuenta dedicado</li>
+      </ul>
+      <button class="btn-plan premium">Elegir Premium</button>
+    </div>
+  </div>
+
+  <div class="comparativa">
+    <h2>Comparativa de planes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Funcionalidad</th>
+          <th>Barrio+</th>
+          <th>Local</th>
+          <th>Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Perfil comercial completo</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Ofertas destacadas en inicio</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Imágenes por oferta</td><td>3</td><td>5</td><td>10</td></tr>
+        <tr><td>Estadísticas básicas</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Estadísticas avanzadas</td><td class="check-no">✗</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Cupones descargables</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Cupones ilimitados</td><td class="check-no">✗</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Publicaciones patrocinadas</td><td class="check-no">✗</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Ícono grande en el mapa</td><td class="check-no">✗</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Múltiples sucursales</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="check-yes">✓ (hasta 5)</td></tr>
+        <tr><td>Banner en la app</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="check-yes">✓</td></tr>
+        <tr><td>Soporte por WhatsApp</td><td>Prioritario</td><td>Prioritario</td><td>Gerente dedicado</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="titulo-bloque">Cómo ofrecer cada plan</h2>
+  <div class="venta-grid">
+    <div class="venta-card">
+      <h3><span class="icono">⭐</span>Barrio+</h3>
+      <p>El plan de entrada para comercios que ya entienden el valor de estar en DALE+ y quieren que sus ofertas se vean primero.</p>
+      <strong>Cuándo ofrecerlo:</strong> Cuando el comercio ya publica ofertas y ve visitas, pero quiere más clientes.
+      <div class="mt-16">
+        <div class="paso">Sus ofertas aparecerán en el inicio de la app, arriba de las de otros comercios.</div>
+        <div class="paso">Puede subir hasta 3 imágenes por oferta (producto, precio, cartel del local).</div>
+        <div class="paso">Verá estadísticas de clics para saber cuántos vecinos se interesan.</div>
+      </div>
+    </div>
+    <div class="venta-card">
+      <h3><span class="icono">🚀</span>Local</h3>
+      <p>Para comercios que quieren dominar su zona. Ideal para negocios con alto flujo o que compiten directamente con cadenas grandes.</p>
+      <strong>Cuándo ofrecerlo:</strong> A comerciantes con clientes recurrentes que quieren captar nuevos de cuadras aledañas.
+      <div class="mt-16">
+        <div class="paso">Sus publicaciones patrocinadas aparecen primero cuando un vecino busca su categoría.</div>
+        <div class="paso">Ícono más grande en el mapa: su local se ve antes que el resto.</div>
+        <div class="paso">Estadísticas avanzadas: saber a qué hora hay más búsquedas le ayuda a organizar su personal.</div>
+      </div>
+    </div>
+    <div class="venta-card">
+      <h3><span class="icono">💎</span>Premium</h3>
+      <p>Para negocios con varias sucursales o comercios grandes que quieren exclusividad y atención personalizada.</p>
+      <strong>Cuándo ofrecerlo:</strong> A dueños de cadenas de barrio, franquicias locales o comercios con 2 o más sucursales.
+      <div class="mt-16">
+        <div class="paso">Gestionar todas las sucursales desde una sola cuenta, sin crear usuarios separados.</div>
+        <div class="paso">Banner dentro de la app: su negocio es lo primero que ve al abrir DALE+.</div>
+        <div class="paso">Informe mensual personalizado y gerente de cuenta dedicado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>¿Listo para hacer crecer tu comercio?</h3>
+    <p>Elegí el plan que más te convenga y empezá a llegar a más vecinos de tu barrio hoy mismo.</p>
+    <a href="#contacto" data-section="contacto" class="btn-cta">Quiero registrar mi comercio</a>
+  </div>
+
+  <p class="footer-note">DALE+ — Tu barrio. Más oportunidades. · Los precios se expresan en pesos argentinos e incluyen impuestos según corresponda.</p>
+  <p class="nota-pie">
+    📷 <strong>Nota del logo:</strong> Guarde la imagen del logo como <code>assets/logo-dale.png</code> en la misma carpeta que este archivo para que se muestre correctamente en la web y en las capturas.
+  </p>
+  <p class="nota-pie">
+    🏪 <strong>Nota de comercios:</strong> Las imágenes de la sección "Comercios adheridos" se esperan en la carpeta <code>comercios/</code> (ej: <code>comercios/comercio-1.jpg</code>). Ajuste los nombres según sus archivos reales.
+  </p>
+</section>
+
+<!-- ============ SECCIÓN: CONTACTO ============ -->
+<section id="contacto" class="section">
+  <div class="seccion-titulo"><span class="num">6</span>Contacto</div>
+  <p class="lead">¿Tenés consultas sobre DALE+, querés registrar tu comercio o necesitás más información? Escribinos y te respondemos a la brevedad.</p>
+
+  <div class="contacto-grid">
+    <div class="tarjeta">
+      <h3 class="titulo-tarjeta">📧 Escríbinos</h3>
+      <p class="texto-suave">Completá el formulario y nos pondremos en contacto contigo.</p>
+      <form id="form-contacto" class="form-contacto">
+        <div class="form-group">
+          <label class="etiqueta-campo" for="contacto-nombre">Nombre y apellido</label>
+          <input id="contacto-nombre" name="nombre" type="text" placeholder="Tu nombre" class="campo" required>
+        </div>
+        <div class="form-group">
+          <label class="etiqueta-campo" for="contacto-email">Correo electrónico</label>
+          <input id="contacto-email" name="email" type="email" placeholder="tu@email.com" class="campo" required>
+        </div>
+        <div class="form-group">
+          <label class="etiqueta-campo" for="contacto-comercio">Tu comercio o negocio</label>
+          <input id="contacto-comercio" name="comercio" type="text" placeholder="Nombre del negocio (opcional)" class="campo">
+        </div>
+        <div class="form-group">
+          <label class="etiqueta-campo" for="contacto-mensaje">Mensaje</label>
+          <textarea id="contacto-mensaje" name="mensaje" rows="4" placeholder="¿Cómo te podemos ayudar?" class="campo" required></textarea>
+        </div>
+        <button type="submit" class="btn-publicar-perfil btn-enviar">Enviar mensaje</button>
+        <p id="msg-contacto" class="msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="tarjeta">
+      <h3 class="titulo-tarjeta">📍 Datos de contacto</h3>
+      <ul class="lista-simple">
+        <li class="dato-contacto">
+          <span class="icono-lima" aria-hidden="true">✉</span>
+          <a href="mailto:hello@daleplus.com.ar">hello@daleplus.com.ar</a>
+        </li>
+        <li class="dato-contacto">
+          <span class="icono-lima" aria-hidden="true">📱</span>
+          <a href="tel:+5491123456789">+54 9 11 2345-6789</a>
+        </li>
+        <li class="dato-contacto">
+          <span class="icono-lima">🏢</span>
+          <span>Av. Rivadavia 1234, Merlo, Buenos Aires</span>
+        </li>
+        <li class="dato-contacto">
+          <span class="icono-lima">🕒</span>
+          <span>Lunes a Viernes de 9:00 a 18:00</span>
+        </li>
+      </ul>
+      <div class="redes" aria-label="Redes sociales">
+        <a href="#" class="red-social" aria-label="Facebook">f</a>
+        <a href="#" class="red-social" aria-label="Instagram">📷</a>
+        <a href="#" class="red-social" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ============ MODO OSCURO ============ */
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const activo = document.body.classList.contains('dark-mode');
+    localStorage.setItem('dale-dark-mode', activo);
+  }
+
+  (function() {
+    if (localStorage.getItem('dale-dark-mode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  })();
+
+  /* ============ NAVEGACIÓN Y UTILIDADES ============ */
+  const $ = (id) => document.getElementById(id);
+  const setVisible = (id, visible) => {
+    const el = $(id);
+    if (el) el.style.display = visible ? 'block' : 'none';
+  };
+  const esc = (valor) => String(valor).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.section === id));
+  }
+
+  const CALLES = [
+    { clase: 'mapa-calle h', top: '22%' },
+    { clase: 'mapa-calle h principal', top: '48%' },
+    { clase: 'mapa-calle h', top: '74%' },
+    { clase: 'mapa-calle v', left: '22%' },
+    { clase: 'mapa-calle v principal', left: '52%' },
+    { clase: 'mapa-calle v', left: '80%' }
+  ];
+  const MANZANAS = [
+    ['6%', '7%', '12%', '11%'], ['6%', '26%', '22%', '11%'], ['6%', '56%', '19%', '11%'],
+    ['27%', '7%', '12%', '16%'], ['27%', '26%', '22%', '16%'], ['27%', '57%', '19%', '16%'],
+    ['53%', '7%', '12%', '16%'], ['53%', '26%', '22%', '16%'], ['53%', '57%', '19%', '16%']
+  ];
+  const PARQUES = [
+    { top: '56%', left: '78%', width: '18%', height: '14%' }
+  ];
+  const ETIQUETAS_CALLES = [
+    ['Av. Rivadavia', '49%', '6%'],
+    ['Av. Libertad', '15%', '24%'],
+    ['Merlo', '70%', '76%']
+  ];
+  const EMOJI_CATEGORIA = {
+    almacenes: '🛒', verdulerias: '🥕', panaderias: '🥖',
+    carnicerias: '🥩', kioscos: '🍦', otros: '🏪'
+  };
+
+  /* ============ APP DEMO LOGIC ============ */
+  let sesion = null;
+
+  const promociones = [
+    { id: 1, comercio: "Almacén Don Juan", categoria: "almacenes", emoji: "🛒", titulo: "20% OFF en azúcar", desc: "Bolsa de azúcar 1kg a precio especial.", precioOrig: "$1.100", precioOferta: "$880", direccion: "Av. Libertad 450, Merlo", vencimiento: "30 nov", top: "20%", left: "12%" },
+    { id: 2, comercio: "Verdulería La Fresca", categoria: "verdulerias", emoji: "🥕", titulo: "2x1 en tomates", desc: "Tomates redondos de huerta local.", precioOrig: "$600", precioOferta: "$600 (2x1)", direccion: "Rivadavia 1200, Merlo", vencimiento: "28 nov", top: "45%", left: "62%" },
+    { id: 3, comercio: "Panadería El Trigo", categoria: "panaderias", emoji: "🥖", titulo: "Pan de campo a mitad de precio", desc: "Horneado a las 7 de la mañana.", precioOrig: "$400", precioOferta: "$200", direccion: "Mitre 890, Merlo", vencimiento: "27 nov", top: "68%", left: "28%" },
+    { id: 4, comercio: "Carnicería El Gaucho", categoria: "carnicerias", emoji: "🥩", titulo: "15% OFF carne picada", desc: "Ideal para milanesas y empanadas.", precioOrig: "$2.800", precioOferta: "$2.380", direccion: "Belgrano 310, Merlo", vencimiento: "29 nov", top: "30%", left: "78%" },
+    { id: 5, comercio: "Kiosco La Esquina", categoria: "kioscos", emoji: "🍦", titulo: "Helados 2 por $900", desc: "Sabores frutilla y dulce de leche.", precioOrig: "$500 c/u", precioOferta: "2 por $900", direccion: "Corrientes 55, Merlo", vencimiento: "05 dic", top: "55%", left: "45%" }
+  ];
+
+  const app = {
+    zoom: 1,
+    categoriaMapa: 'todos',
+
+    nav(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (id === 'view-home') {
+        const primero = document.querySelector('.nav-item:first-child');
+        if (primero) primero.classList.add('active');
+      }
+      if (id === 'view-perfil') {
+        const ultimo = document.querySelector('.nav-item:last-child');
+        if (ultimo) ultimo.classList.add('active');
+      }
+      if (id === 'view-mapa') requestAnimationFrame(() => this.dibujarMapa());
+      this.cerrarPopupMapa();
+    },
+
+    render() {
+      this.renderGrid(promociones);
+    },
+
+    renderGrid(items) {
+      const grid = $('grid-promociones');
+      if (!grid) return;
+      grid.innerHTML = items.map((p) => `
+        <div class="promo-card" onclick="app.abrirDetalle(${p.id})">
+          <div class="promo-img"><span class="badge-desc">Oferta</span>${p.emoji}</div>
+          <div class="promo-info">
+            <div class="promo-nombre">${esc(p.comercio)}</div>
+            <div class="promo-categoria">${esc(this.nombreCategoria(p.categoria))}</div>
+            <div class="promo-oferta">${esc(p.titulo)}</div>
+            <div class="promo-footer">📍 ${esc(p.direccion.split(',')[0])} · ${esc(p.vencimiento)}</div>
+          </div>
+        </div>
+      `).join('');
+    },
+
+    nombreCategoria(cat) {
+      const map = { todos: 'Todos', almacenes: 'Almacenes', verdulerias: 'Verdulerías', panaderias: 'Panaderías', carnicerias: 'Carnicerías', kioscos: 'Kioscos', otros: 'Otros' };
+      return map[cat] || cat;
+    },
+
+    filtrar(cat, btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const datos = cat === 'todos' ? promociones : promociones.filter(p => p.categoria === cat);
+      this.renderGrid(datos);
+    },
+
+    abrirDetalle(id) {
+      const p = promociones.find((x) => x.id === id);
+      if (!p) return;
+      $('modal-imagen').textContent = p.emoji;
+      $('modal-badge').textContent = this.nombreCategoria(p.categoria);
+      $('modal-titulo').textContent = p.titulo;
+      $('modal-comercio').textContent = p.comercio;
+      $('modal-descripcion').textContent = p.desc;
+      $('modal-precio-orig').textContent = p.precioOrig;
+      $('modal-precio-oferta').textContent = p.precioOferta;
+      $('modal-direccion').textContent = p.direccion;
+      $('modal-vencimiento').textContent = `Vence: ${p.vencimiento}`;
+      $('modal-detalle').style.display = 'flex';
+    },
+
+    cerrarModal() {
+      $('modal-detalle').style.display = 'none';
+    },
+
+    abrirPublicarDesdePerfil() {
+      if (!sesion || sesion.rol !== 'comercio') {
+        alert('Solo comercios registrados pueden publicar.');
+        return;
+      }
+      this.nav('view-publicar');
+      this.mostrarFormularioPublicar(true);
+    },
+
+    mostrarFormularioPublicar(habilitado) {
+      setVisible('acceso-publicar', !habilitado);
+      setVisible('form-publicar', habilitado);
+    },
+
+    mostrarPanelPerfil(activo) {
+      ['perfil-sesion', 'perfil-registro-comercio', 'perfil-cliente', 'perfil-comercio']
+        .forEach((id) => setVisible(id, id === activo));
+    },
+
+    modoCliente() {
+      sesion = { rol: 'cliente', nombre: 'Vecino DALE+', direccion: 'Merlo, Buenos Aires' };
+      this.renderPerfil();
+      this.nav('view-perfil');
+    },
+
+    modoRegistroComercio() {
+      this.mostrarPanelPerfil('perfil-registro-comercio');
+    },
+
+    cancelarRegistro() {
+      this.mostrarPanelPerfil('perfil-sesion');
+    },
+
+    guardarComercio() {
+      const nombre = document.getElementById('reg-nombre').value.trim();
+      const rubro = document.getElementById('reg-rubro').value;
+      const direccion = document.getElementById('reg-direccion').value.trim();
+      const dias = document.getElementById('reg-dias').value.trim();
+      const horario = document.getElementById('reg-horario').value.trim();
+      if (!nombre || !direccion) {
+        alert('Completá nombre y dirección del negocio.');
+        return;
+      }
+      sesion = {
+        rol: 'comercio',
+        nombre: nombre,
+        rubro: rubro,
+        direccion: direccion + ', Merlo',
+        dias: dias || 'Lunes a Viernes',
+        horario: horario || '9:00 - 20:00'
+      };
+      this.renderPerfil();
+      this.nav('view-perfil');
+    },
+
+    editarPerfilComercio() {
+      document.getElementById('reg-nombre').value = sesion.nombre;
+      document.getElementById('reg-rubro').value = sesion.rubro;
+      document.getElementById('reg-direccion').value = sesion.direccion.replace(', Merlo', '');
+      document.getElementById('reg-dias').value = sesion.dias || '';
+      document.getElementById('reg-horario').value = sesion.horario || '';
+      this.modoRegistroComercio();
+    },
+
+    cerrarSesion() {
+      sesion = null;
+      this.mostrarPanelPerfil('perfil-sesion');
+      this.mostrarFormularioPublicar(false);
+      this.nav('view-perfil');
+    },
+
+    renderPerfil() {
+      if (!sesion) {
+        this.mostrarPanelPerfil('perfil-sesion');
+        return;
+      }
+      this.mostrarPanelPerfil(sesion.rol === 'cliente' ? 'perfil-cliente' : 'perfil-comercio');
+      if (sesion.rol === 'cliente') {
+        $('cli-nombre').textContent = sesion.nombre;
+      } else {
+        $('emp-nombre').textContent = sesion.nombre;
+        $('emp-direccion').textContent = sesion.direccion;
+        $('emp-rubro').textContent = this.nombreCategoria(sesion.rubro);
+        $('emp-dias').textContent = sesion.dias || 'Lunes a Viernes';
+        $('emp-horario').textContent = sesion.horario || '9:00 - 20:00';
+        this.renderOfertasPropias();
+      }
+    },
+
+    renderOfertasPropias() {
+      const contenedor = $('lista-ofertas-propias');
+      if (!contenedor) return;
+      const propias = promociones.filter((p) => p.comercio === sesion.nombre);
+      setVisible('vacila-ofertas', propias.length === 0);
+      contenedor.innerHTML = propias.map((p) => `
+        <div class="oferta-propia">
+          <div class="top"><div class="titulo">${esc(p.titulo)}</div><div class="estado">${esc(p.vencimiento)}</div></div>
+          <div class="desc">${esc(p.desc)}</div>
+          <div class="footer"><span>${esc(this.nombreCategoria(p.categoria))}</span><span>${esc(p.precioOferta)}</span></div>
+        </div>
+      `).join('');
+    },
+
+    dibujarMapa() {
+      const wrap = $('mapa-wrap');
+      if (!wrap) return;
+      const lienzo = document.createElement('div');
+      lienzo.className = 'mapa-lienzo';
+      lienzo.style.transform = `scale(${this.zoom})`;
+
+      MANZANAS.forEach(([top, left, ancho, alto]) => {
+        const m = document.createElement('div');
+        m.className = 'mapa-manzana';
+        m.style.cssText = `top:${top};left:${left};width:${ancho};height:${alto}`;
+        lienzo.appendChild(m);
+      });
+      PARQUES.forEach((parque) => {
+        const p = document.createElement('div');
+        p.className = 'mapa-parque';
+        p.style.cssText = `top:${parque.top};left:${parque.left};width:${parque.width};height:${parque.height}`;
+        lienzo.appendChild(p);
+      });
+      const rio = document.createElement('div');
+      rio.className = 'mapa-rio';
+      lienzo.appendChild(rio);
+      CALLES.forEach((calle) => {
+        const el = document.createElement('div');
+        el.className = calle.clase;
+        if (calle.top) el.style.top = calle.top;
+        if (calle.left) el.style.left = calle.left;
+        lienzo.appendChild(el);
+      });
+      ETIQUETAS_CALLES.forEach(([texto, top, left]) => {
+        const et = document.createElement('div');
+        et.className = 'mapa-etiqueta';
+        et.textContent = texto;
+        et.style.top = top;
+        et.style.left = left;
+        lienzo.appendChild(et);
+      });
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const ruta = document.createElementNS(ns, 'svg');
+      ruta.setAttribute('class', 'mapa-ruta');
+      ruta.setAttribute('viewBox', '0 0 100 100');
+      ruta.setAttribute('preserveAspectRatio', 'none');
+      this.rutaPolyline = document.createElementNS(ns, 'polyline');
+      ruta.appendChild(this.rutaPolyline);
+      lienzo.appendChild(ruta);
+
+      const usuario = document.createElement('div');
+      usuario.className = 'mapa-usuario';
+      usuario.style.top = usuario.style.left = '50%';
+      usuario.textContent = 'Tú';
+      usuario.onclick = () => this.centrarUbicacion();
+      lienzo.appendChild(usuario);
+
+      const visibles = promociones.filter((p) => this.categoriaMapa === 'todos' || p.categoria === this.categoriaMapa);
+      visibles.forEach((p) => {
+        const m = document.createElement('div');
+        m.className = `mapa-marcador ${p.categoria}`;
+        m.style.top = p.top;
+        m.style.left = p.left;
+        m.title = p.comercio;
+        const emoji = document.createElement('span');
+        emoji.className = 'emoji';
+        emoji.textContent = p.emoji || EMOJI_CATEGORIA[p.categoria];
+        m.appendChild(emoji);
+        m.onclick = (e) => { e.stopPropagation(); this.abrirPopupMapa(p, m); };
+        lienzo.appendChild(m);
+      });
+
+      wrap.replaceChildren(lienzo);
+      const contador = $('mapa-contador');
+      if (contador) contador.textContent = `${visibles.length} oferta${visibles.length === 1 ? '' : 's'} cerca`;
+    },
+
+    zoomMapa(delta) {
+      this.zoom = Math.min(2, Math.max(1, Math.round((this.zoom + delta * 0.25) * 100) / 100));
+      const lienzo = $('mapa-wrap')?.querySelector('.mapa-lienzo');
+      if (lienzo) lienzo.style.transform = `scale(${this.zoom})`;
+      this.cerrarPopupMapa();
+    },
+
+    centrarUbicacion() {
+      this.zoom = 1;
+      const lienzo = $('mapa-wrap')?.querySelector('.mapa-lienzo');
+      if (lienzo) lienzo.style.transform = 'scale(1)';
+      this.cerrarPopupMapa();
+    },
+
+    abrirPopupMapa(p, el) {
+      const popup = $('popup-mapa');
+      if (!popup) return;
+      $('popup-nombre').textContent = p.comercio;
+      $('popup-rub').textContent = this.nombreCategoria(p.categoria);
+      $('popup-oferta').textContent = p.titulo;
+      $('popup-dir').textContent = p.direccion;
+      const rect = el.getBoundingClientRect();
+      const base = popup.closest('.view').getBoundingClientRect();
+      popup.style.top = Math.max(120, rect.top - base.top - 110) + 'px';
+      popup.style.left = Math.max(12, Math.min(rect.left - base.left + 15, base.width - 180)) + 'px';
+      popup.style.display = 'block';
+
+      document.querySelectorAll('#mapa-wrap .mapa-marcador').forEach((m) => m.classList.remove('activo'));
+      el.classList.add('activo');
+      if (this.rutaPolyline) {
+        const x = parseFloat(el.style.left);
+        const y = parseFloat(el.style.top);
+        this.rutaPolyline.setAttribute('points', `50,50 ${x},50 ${x},${y}`);
+        this.rutaPolyline.parentElement.classList.add('visible');
+      }
+    },
+
+    cerrarPopupMapa() {
+      setVisible('popup-mapa', false);
+      document.querySelectorAll('#mapa-wrap .mapa-marcador.activo').forEach((m) => m.classList.remove('activo'));
+      if (this.rutaPolyline) this.rutaPolyline.parentElement.classList.remove('visible');
+    },
+
+    alternarCapas() {
+      const panel = $('filtros-mapa');
+      const btn = $('btn-capas');
+      panel.classList.toggle('visible');
+      btn.classList.toggle('activo', panel.classList.contains('visible'));
+    },
+
+    publicar(e) {
+      e.preventDefault();
+      if (!sesion || sesion.rol !== 'comercio') {
+        alert('Solo comercios registrados pueden publicar.');
+        return false;
+      }
+      const btn = document.querySelector('#form-publicar button[type="submit"]');
+      const textoOriginal = btn.textContent;
+      btn.textContent = 'Publicando...';
+      btn.disabled = true;
+      const descuento = $('pub-descuento').value;
+      promociones.push({
+        id: Date.now(),
+        comercio: sesion.nombre,
+        categoria: sesion.rubro,
+        emoji: '🏪',
+        titulo: $('pub-titulo').value,
+        desc: descuento,
+        precioOrig: '$---',
+        precioOferta: descuento,
+        direccion: sesion.direccion,
+        vencimiento: 'Próximamente',
+        top: (30 + Math.random() * 40) + '%',
+        left: (15 + Math.random() * 70) + '%'
+      });
+      setTimeout(() => {
+        btn.textContent = textoOriginal;
+        btn.disabled = false;
+        $('form-publicar').reset();
+        const msg = $('msg-publicar');
+        msg.textContent = 'Promoción publicada correctamente.';
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 3000);
+        this.render();
+        this.renderOfertasPropias();
+        this.dibujarMapa();
+        this.nav('view-perfil');
+      }, 1000);
+      return false;
+    },
+
+    misNotificaciones() { alert('Recibirás alertas de nuevas ofertas en Merlo.'); }
+  };
+
+  $('modal-detalle').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-detalle') app.cerrarModal();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') app.cerrarModal(); });
+  $('mapa-wrap').addEventListener('click', () => app.cerrarPopupMapa());
+  $('form-contacto').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = $('msg-contacto');
+    msg.textContent = '¡Gracias! Tu mensaje quedó registrado. Te respondemos a la brevedad.';
+    msg.style.display = 'block';
+    e.target.reset();
+  });
+  document.querySelectorAll('#filtros-mapa [data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      app.categoriaMapa = btn.dataset.cat;
+      document.querySelectorAll('#filtros-mapa [data-cat]').forEach((b) => b.classList.toggle('activo', b === btn));
+      app.cerrarPopupMapa();
+      app.dibujarMapa();
+    });
+  });
+  document.addEventListener('click', (e) => {
+    const enlace = e.target.closest('[data-section]');
+    if (enlace) {
+      e.preventDefault();
+      showSection(enlace.dataset.section);
+    }
+  });
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    const emoji = img.dataset.emoji || '🏪';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="#F2F2F0"/><text x="50%" y="50%" font-size="72" text-anchor="middle" dominant-baseline="central">${emoji}</text></svg>`;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }, true);
+
+  const OFERTAS_POR_RUBRO = {
+    almacenes: ['20% OFF en azúcar 1kg', '3x2 en fideos', '15% OFF en aceite de girasol', '2x1 en leche larga vida', '$500 off en compras desde $3.000'],
+    verdulerias: ['2x1 en tomates', '30% OFF en frutas de estación', '3 kg de papas a $990', '20% OFF en ensalada fresca', '12 unidades de huevos a $1.200'],
+    panaderias: ['Pan de campo 2x1', '50% OFF en facturas después de las 18 h', '3 facturas por $800', '20% OFF en tortas', '6 medialunas por $700'],
+    carnicerias: ['15% OFF en carne picada', '2x1 en chorizos', '25% OFF en pollo entero', 'Asado a $3.990 el kilo', '10% OFF en hamburguesas'],
+    kioscos: ['Helados 2 por $900', '20% OFF en bebidas frías', '2x1 en alfajores', 'Café + medialuna a $900', '15% OFF en cigarrillos'],
+    ferreterias: ['20% OFF en tornillería', '3x2 en pinturas', '15% OFF en herramientas manuales', '2x1 en bombillas LED', '$2.000 off en taladros']
+  };
+  const VENCIMIENTOS_OFERTAS = ['Vence hoy', 'Vence en 3 días', 'Solo esta semana', 'Hasta el domingo'];
+
+  document.querySelectorAll('.comercio-item[data-rubro]').forEach((item) => {
+    const pool = OFERTAS_POR_RUBRO[item.dataset.rubro];
+    if (!pool) return;
+    // Reutilizamos la tarjeta de oferta que ya viene en el HTML (así funciona
+    // incluso si el JavaScript no se ejecuta). Solo la creamos si no existe.
+    let overlay = item.querySelector('.comercio-oferta');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'comercio-oferta';
+      overlay.innerHTML = '<span class="etiqueta">Oferta destacada</span><strong></strong><small></small>';
+      item.appendChild(overlay);
+    }
+    const strong = overlay.querySelector('strong');
+    const small = overlay.querySelector('small');
+
+    const mostrarOferta = () => {
+      let oferta = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && oferta === item.dataset.ofertaActual) {
+        oferta = pool[(pool.indexOf(oferta) + 1) % pool.length];
+      }
+      item.dataset.ofertaActual = oferta;
+      if (strong) strong.textContent = oferta;
+      if (small) small.textContent = VENCIMIENTOS_OFERTAS[Math.floor(Math.random() * VENCIMIENTOS_OFERTAS.length)];
+    };
+
+    item.tabIndex = 0;
+    item.addEventListener('mouseenter', mostrarOferta);
+    item.addEventListener('focus', mostrarOferta);
+    // Soporte táctil: al tocar se muestra/oculta la oferta.
+    item.addEventListener('click', () => {
+      mostrarOferta();
+      const estabaAbierta = item.classList.contains('is-open');
+      document.querySelectorAll('.comercio-item.is-open').forEach((otro) => otro.classList.remove('is-open'));
+      if (!estabaAbierta) item.classList.add('is-open');
+    });
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    });
+  });
+
+  app.render();
+</script>
+
+</body>
+</html>
