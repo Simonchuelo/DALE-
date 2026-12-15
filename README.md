@@ -3,104 +3,73 @@ DALE+ es una aplicación móvil gratuita que crea un espacio digital donde los c
 
 "DALE+ nace para que los pequeños comercios tengan más visibilidad, los vecinos encuentren mejores oportunidades y los barrios crezcan a través del comercio local."
 
-Roadmap de publicación y lanzamiento
-Fecha límite / lanzamiento oficial: 22 de marzo de 2027
-Supuesto: hoy es 1 de diciembre de 2026 y el 22-mar-2027 es el día de lanzamiento oficial. Si la fecha límite fuera “app publicada en tiendas”, adelanta todo 1 semana.
+**Lanzamiento oficial:** 22 de marzo de 2027 *(Si la fecha límite es solo publicación en tiendas, adelantar todo 1 semana)*.
 
-1. Hitos clave
-12-dic-2026	Alcance de cobertura inicial aprobado
-15-ene-2027	Web final en producción
-31-ene-2027	Validación técnica cerrada: BD + login Google + ubicación
-15-feb-2027	Release Candidate + assets de tiendas listos
-26-feb-2027	Go/No-Go técnico y de producto
-1-mar-2027	Envío a revisión de App Store y Google Play
-8-mar-2027	Confirmación de aprobación o corrección de rechazos
-15-mar-2027	Soft launch en zona de cobertura inicial
-19-mar-2027	Go/No-Go final
-22-mar-2027	Lanzamiento oficial
-31-mar-2027	Informe post-lanzamiento
+---
 
-Documentar:
+### 1. Cronograma de Hitos Clave
 
-Mapa/polígono y lista de códigos postales/barrios.
+| Fecha | Hito | Entregable / Criterio de Cierre |
+| --- | --- | --- |
+| **12-dic-2026** | **Alcance de cobertura** | Zona inicial aprobada y visible en mapa; mensajes en producto activos. |
+| **15-ene-2027** | **Web en producción** | Sitio activo, responsive, con legal publicado y 0 bugs P1. |
+| **31-ene-2027** | **Validación técnica** | Matriz de pruebas aprobada (Android/iOS/Web), restore de BD probado y 0 P1. |
+| **08-feb-2027** | **Inicio de comunicación** | Landing con waitlist + teaser publicados. |
+| **15-feb-2027** | **Release Candidate (RC)** | Build final + assets de App Store y Google Play listos. |
+| **22-feb-2027** | **Anuncio público** | Comunicación oficial de fecha y zona de cobertura. |
+| **26-feb-2027** | **Go / No-Go Técnico** | Validación previa al envío a tiendas. |
+| **01-mar-2027** | **Envío a tiendas** | Apps enviadas a revisión (con buffer de tiempo ante rechazos). |
+| **08-mar-2027** | **Aprobación y Pre-lanzamiento** | Resolución de rechazos de tiendas + arranque de countdown y demos. |
+| **15-mar-2027** | **Soft Launch** | Apertura en zona piloto (*"Ya disponible en [zona]"*). |
+| **19-mar-2027** | **Go / No-Go Final** | Luz verde definitiva para apertura masiva. |
+| **22-mar-2027** | **Lanzamiento Oficial** | Despliegue total, prensa, ads y activación de *War Room* (72 h). |
+| **31-mar-2027** | **Cierre post-lanzamiento** | Informe de métricas, estabilidad y resultados iniciales. |
 
-Horarios, idioma, soporte y limitaciones.
+---
 
-Criterios de expansión: demanda, densidad, operación, aliados, soporte.
+### 2. Frentes de Trabajo (Entregables y Criterios)
 
-Implementar mensaje claro en app y web: “Disponible inicialmente en [zona]”.
+#### A. Alcance de Cobertura (12-dic)
 
-Fuera de cobertura: waitlist y comunicación de expansión.
+* **Definición:** Mapa/polígono, listado de barrios/códigos postales, horarios, idioma, soporte y criterios de expansión (demanda, densidad, operación y aliados).
+* **UX en producto:** Mensaje *"Disponible inicialmente en [zona]"* y flujo de *waitlist* para usuarios fuera de cobertura.
+* **Criterio de aceptación:** Documento aprobado + mapa visible + mensajes activos en app y web.
 
-Criterio de aceptación: documento aprobado + mapa visible + mensajes en producto.
+#### B. Web y Legal (15-ene)
 
-B. Finalizar web
-Páginas mínimas: inicio, funcionalidades, cobertura, legal, soporte, descarga/waitlist.
+* **Estructura mínima:** Inicio, funcionalidades, cobertura, soporte, descarga/waitlist y legales (términos y política de privacidad).
+* **Calidad:** Validación de responsive, velocidad de carga, SEO básico, analytics, cookies y formularios.
+* **Criterio de aceptación:** Web en producción sin bugs P1 y con textos legales publicados.
 
-Revisar responsive, velocidad, SEO básico, analytics, cookies y formularios.
+#### C. Validación Técnica (31-ene)
 
-Publicar política de privacidad y términos.
+* **Base de datos:** Migraciones, índices, permisos, backups/restore probados y logs libres de datos personales innecesarios.
+* **Login con Google:** Pantalla de consentimiento OAuth, scopes mínimos, usuarios de prueba, refresh tokens, vinculación/eliminación de cuenta y manejo de errores.
+* **Ubicación:** Permisos (iOS/Android/Web), fallback GPS/red, límites de geocoding y privacidad (sin ubicación en segundo plano salvo que sea imprescindible).
+* **Criterio de aceptación:** Matriz de pruebas aprobada en todas las plataformas, restore exitoso y 0 bugs P1.
 
-Criterio de aceptación: web en producción sin P1 y con legal publicado.
+#### D. Plan de Comunicación (08-feb al 22-mar)
 
-C. Chequear BD + login Google + datos de ubicación
-Base de datos
+* **08-feb:** Teaser + apertura de waitlist.
+* **22-feb:** Anuncio de fecha y zona piloto.
+* **08-mar:** Countdown, demos, testimonios y alianzas locales.
+* **15-mar:** Comunicación de Soft Launch.
+* **22-mar:** Campaña oficial (prensa, redes, email y ads segmentados).
+* **Regla:** No promocionar disponibilidad fuera de la zona piloto.
 
-Migraciones, índices, permisos, integridad, backups y restore.
+#### E. Operación de Lanzamiento (01-mar al 31-mar)
 
-Datos sensibles y retención; logs sin datos personales innecesarios.
+* **Despliegue:** Envío a tiendas el 01-mar; rollout escalonado en Android (10–20%).
+* **Monitoreo:** *War Room* durante las primeras 72 h, plan de rollback activo y status page operativa.
+* **KPIs críticos:** Crash rate, éxito de login, concesión de permisos de ubicación, conversión y volumen de tickets.
 
-Login con Google
+---
 
-OAuth consent screen, scopes mínimos, test users, refresh tokens.
+### 3. Checklist Go / No-Go (Previo al 22-mar)
 
-Vinculación de cuentas, eliminación de cuenta, manejo de errores.
-
-Ubicación
-
-Permisos iOS/Android/web, precisión, fallback GPS/red.
-
-Geocoding/reverse geocoding, límites de proveedor, privacidad.
-
-No usar ubicación en segundo plano si no es imprescindible.
-
-Criterio de aceptación: matriz de pruebas aprobada en Android/iOS/web, backup restore exitoso y 0 P1.
-
-D. Anuncios previos
-Calendario sugerido:
-
-8-feb: landing con waitlist + teaser.
-
-22-feb: anuncio de fecha y zona de cobertura inicial.
-
-8-mar: countdown, demo, testimonios, alianzas locales.
-
-15-mar: soft launch: “Ya disponible en [zona]”.
-
-22-mar: lanzamiento oficial: prensa, redes, email, ads segmentados.
-
-No anunciar cobertura fuera de la zona piloto.
-
-E. Lanzamiento oficial
-Enviar a tiendas antes del 1-mar-2027 para tener buffer ante rechazos.
-
-Android: rollout escalonado 10–20%.
-
-War room 72 h: crashes, login, ubicación, BD, soporte.
-
-Plan de rollback y status page.
-
-Métricas: crash rate, login success, permisos de ubicación, conversión, tickets.
-
-4. Go/No-Go antes del lanzamiento
-Web y legal publicados.
-
-0 bugs P1; login Google y ubicación estables.
-
-Zona de cobertura comunicada correctamente.
-
-Apps aprobadas o en revisión con buffer.
-
-Soporte, monitoreo y rollback listos.
-
-Campaña de anuncios ejecutada.
+* [ ] Web y documentos legales publicados.
+* [ ] 0 bugs P1; login con Google y geolocalización estables.
+* [ ] Zona de cobertura configurada y comunicada sin ambigüedades.
+* [ ] Apps aprobadas en tiendas.
+* [ ] Equipo de soporte, monitoreo y plan de rollback listos.
+* [ ] Campaña de anuncios ejecutada según calendario.
