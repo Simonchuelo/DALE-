@@ -1,3 +1,4 @@
+<img width="1344" height="756" alt="roadmap" src="https://github.com/user-attachments/assets/acef6615-1737-40cd-8d37-fc541c13f68b" />
 ¿Qué es DALE+?
 DALE+ es una aplicación móvil gratuita que crea un espacio digital donde los comercios de barrio publican ofertas, descuentos, promociones y novedades, y los vecinos las descubren fácilmente cerca de sus hogares.
 
